@@ -1,0 +1,429 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Securing accounts · Visual study guide</title><style>
+:root {
+  color-scheme: light;
+  --ink: #241b34;
+  --soft-ink: #4e356f;
+  --paper: #fffcf6;
+  --white: #fffefa;
+  --violet: #d9c7ff;
+  --lilac: #f0e8ff;
+  --lime: #e4fa89;
+  --pink: #ffcadf;
+  --line: #b8a8cb;
+  --edge: 2px solid var(--ink);
+  --display: "Avenir Next", "Century Gothic", system-ui, sans-serif;
+  --body: "Avenir Next", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+::selection { background: var(--violet); color: var(--ink); }
+html { scroll-padding-top: 20px; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 500 1rem/1.55 var(--body);
+}
+main {
+  width: min(100% - 2.5rem, 1070px);
+  margin-inline: auto;
+  padding-block: 1.75rem 4rem;
+}
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 {
+  font-family: var(--display);
+  font-weight: 800;
+  line-height: 1.13;
+  text-wrap: balance;
+}
+p { max-inline-size: 70ch; }
+h2 { font-size: clamp(2rem, 4.4vw, 3.15rem); letter-spacing: -.038em; }
+h3 { font-size: 1.19rem; letter-spacing: -.022em; }
+small { color: var(--soft-ink); font-weight: 650; }
+button { font: inherit; color: inherit; cursor: pointer; }
+a { color: inherit; text-underline-offset: .18em; }
+:focus-visible {
+  outline: 3px solid #6b279e;
+  outline-offset: 4px;
+}
+
+header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 190px;
+  align-items: center;
+  gap: 1.5rem;
+  border: var(--edge);
+  border-radius: 19px;
+  background: var(--violet);
+  padding: clamp(1.25rem, 4vw, 2.65rem);
+  margin-bottom: 1.5rem;
+  box-shadow: 5px 5px 0 var(--ink);
+}
+h1 { font-size: clamp(2.8rem, 7.5vw, 5.8rem); letter-spacing: -.04em; }
+h1 span {
+  background: linear-gradient(transparent 69%, var(--lime) 69%, var(--lime) 94%, transparent 94%);
+}
+header small { display: block; margin-top: .5rem; }
+header p { margin-top: 1rem; max-inline-size: 53ch; }
+header a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: .95rem;
+  padding: .4rem .85rem;
+  border: var(--edge);
+  border-radius: 6px;
+  background: var(--lime);
+  font-weight: 750;
+  text-decoration: none;
+}
+header a:hover { background: var(--white); }
+
+.header-art {
+  width: 100%;
+  height: 160px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  isolation: isolate;
+  background: radial-gradient(var(--soft-ink) 1px, transparent 1px) 0 0 / 9px 9px;
+}
+.header-art::before,
+.header-art::after {
+  content: "";
+  position: absolute;
+  width: 115px;
+  height: 100px;
+  border: var(--edge);
+  border-radius: 12px;
+}
+.header-art::before { background: var(--pink); transform: rotate(14deg) translate(10px, 7px); }
+.header-art::after { background: var(--lime); transform: rotate(-9deg); }
+.lock {
+  width: 48px;
+  height: 36px;
+  margin-top: 14px;
+  border: var(--edge);
+  border-radius: 7px;
+  background: var(--ink);
+  position: relative;
+  z-index: 1;
+  transform: rotate(-9deg);
+}
+.lock::before {
+  content: "";
+  position: absolute;
+  border: 4px solid var(--ink);
+  border-radius: 13px 13px 0 0;
+  width: 22px;
+  height: 22px;
+  left: 9px;
+  bottom: calc(100% - 2px);
+}
+.lock::after {
+  content: "";
+  position: absolute;
+  width: 6px;
+  height: 11px;
+  left: 19px;
+  top: 10px;
+  border-radius: 5px;
+  background: var(--lime);
+}
+
+nav {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .55rem;
+  margin-bottom: 1.5rem;
+}
+nav button, .next, .jump, .switch button {
+  min-height: 44px;
+  border: var(--edge);
+  border-radius: 7px;
+  background: var(--white);
+  padding: .45rem .8rem;
+  font-size: .92rem;
+  font-weight: 750;
+  line-height: 1.25;
+}
+nav button:hover, .jump:hover, .switch button:hover { background: var(--lilac); }
+nav button[aria-pressed="true"], .jump[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--white);
+}
+.next { background: var(--lime); margin-top: 1.15rem; }
+.next:hover { box-shadow: 3px 3px 0 var(--ink); }
+
+article, #review {
+  background: var(--white);
+  border: var(--edge);
+  border-radius: 16px;
+  padding: 2rem;
+}
+article > small { display: block; margin-bottom: .4rem; font-size: .83rem; }
+article > h2 + p, #review > h2 + p { margin-top: .6rem; }
+.scene {
+  border: 1px solid var(--ink);
+  border-radius: 12px;
+  background: var(--lilac);
+  padding: 1.35rem;
+  margin-block: 1.3rem;
+}
+.scene h3 { font-size: clamp(1.25rem, 3vw, 1.6rem); }
+.scene h3 + p { margin-top: .3rem; }
+.switch { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .9rem; }
+.switch button[aria-pressed="true"] { background: var(--violet); box-shadow: 2px 2px 0 var(--ink); }
+
+.flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 30px minmax(0, 1fr) 30px minmax(0, 1fr);
+  align-items: center;
+  margin: 1.15rem 0 .85rem;
+}
+.node {
+  display: grid;
+  min-height: 60px;
+  place-items: center;
+  border: var(--edge);
+  border-radius: 7px;
+  background: var(--white);
+  padding: .55rem .4rem;
+  text-align: center;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.node:first-child { border-radius: 22px; }
+.node:last-child { background: var(--lime); box-shadow: 3px 3px 0 var(--ink); }
+.arrow {
+  display: block;
+  width: 18px;
+  height: 2px;
+  justify-self: center;
+  position: relative;
+  background: var(--ink);
+  font-size: 0;
+}
+.arrow::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: -3px;
+  width: 6px;
+  height: 6px;
+  border-top: 2px solid var(--ink);
+  border-right: 2px solid var(--ink);
+  transform: rotate(45deg);
+}
+.caption { margin-top: .6rem; }
+.keyword {
+  font-weight: 800;
+  background: linear-gradient(transparent 39%, var(--lime) 39%, var(--lime) 97%, transparent 97%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+article > details, #review > details {
+  border-top: 1px solid var(--line);
+  padding: .45rem 0;
+}
+summary { cursor: pointer; font-weight: 800; padding: .4rem .1rem; }
+summary::marker { color: #653698; }
+details p { margin-block: .4rem; }
+article ol {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: .6rem 0;
+  padding: 0;
+}
+article li {
+  border-top: 2px solid var(--ink);
+  padding: .65rem 0 0;
+}
+article li h3 { margin: 0 0 .35rem; }
+article li h3 > span {
+  background: var(--pink);
+  padding-inline: .2em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+aside {
+  margin-block: .75rem 1.15rem;
+  padding: .95rem 1rem;
+  border: 1px dashed var(--ink);
+  border-radius: 9px;
+  background: #fff1f7;
+}
+aside h3 { margin-bottom: .4rem; }
+aside details { margin-top: .4rem; }
+#review {
+  margin-top: 1.75rem;
+}
+.review-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+  align-items: center;
+  justify-content: space-between;
+  margin: 1rem 0 .55rem;
+}
+#total {
+  background: var(--lime);
+  padding: .25rem .55rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+}
+#review > details > summary { min-height: 44px; font-size: 1.05rem; }
+#review label {
+  display: block;
+  min-height: 44px;
+  padding: .45rem .25rem .45rem 1.9rem;
+  position: relative;
+  border-bottom: 1px solid #e8deef;
+  cursor: pointer;
+}
+#review label:hover { background: #f8f3ff; }
+#review label:has(input:checked) { background: #f3facf; }
+#review label strong { box-shadow: inset 0 -.36em var(--violet); }
+#review label span { padding-inline-start: .4rem; }
+#review input {
+  position: absolute;
+  top: .69rem;
+  left: .28rem;
+  margin: 0;
+  width: 17px;
+  height: 17px;
+  accent-color: var(--ink);
+}
+#review .jump[data-topic] { margin-top: .65rem; }
+
+@media (max-width: 740px) {
+  nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  header { grid-template-columns: minmax(0, 1fr) 120px; }
+  .header-art { height: 124px; transform: scale(.84); }
+}
+@media (max-width: 520px) {
+  main { width: calc(100% - 1.5rem); padding-top: .8rem; }
+  header { grid-template-columns: minmax(0, 1fr); }
+  .header-art { display: none; }
+  article, #review, .scene { padding: 1rem; }
+  article ol { grid-template-columns: minmax(0, 1fr); }
+  .flow { grid-template-columns: minmax(0, 1fr); gap: .45rem; }
+  .node { min-height: 48px; }
+  .arrow { transform: rotate(90deg); margin: .4rem 0; }
+}
+@media print {
+  header { box-shadow: none; grid-template-columns: 1fr; }
+  nav, .next, .header-art, header a, .jump { display: none; }
+  article[hidden] { display: block; }
+  article, #review { break-inside: avoid; margin-block: 1rem; }
+}
+</style><main><header><div><h1>Securing <span>accounts</span></h1><small>CS50 Cybersecurity · Lecture 0</small><p>Choose a case and change one condition. Trace which check succeeds, which fails, and why.</p><a href="#review">Review all terms ↓</a></div><div class="header-art" aria-hidden="true"><span class="lock"></span></div></header><nav aria-label="Study topics">
+<button aria-controls="topic-0" aria-pressed="true">Identity and access</button>
+<button aria-controls="topic-1" aria-pressed="false">Password rules and people</button>
+<button aria-controls="topic-2" aria-pressed="false">Password guessing</button>
+<button aria-controls="topic-3" aria-pressed="false">Breach and password reuse</button>
+<button aria-controls="topic-4" aria-pressed="false">Factors and one-time codes</button>
+<button aria-controls="topic-5" aria-pressed="false">Phishing and interception</button>
+<button aria-controls="topic-6" aria-pressed="false">Other account risks</button>
+<button aria-controls="topic-7" aria-pressed="false">Ways to sign in</button>
+</nav>
+<article id="topic-0"><small>Slides 4–7</small><h2 tabindex="-1">Identity and access</h2><p>You open a shared project. Signing in and editing the project require two different decisions.</p><section class="scene" data-case="0"><h3>A repository permission check</h3><p>A signed-in teammate requests a file operation.</p><div class="switch"><button data-choice="0" aria-pressed="true">Read project</button><button data-choice="1" aria-pressed="false">Delete project</button></div><div aria-live="polite"><div class="flow"><span class="node">Teammate</span><span class="arrow" aria-hidden="true">→</span><span class="node">Session verified</span><span class="arrow" aria-hidden="true">→</span><span class="node">Read allowed</span></div><p class="caption"><strong class="keyword">Authentication</strong> establishes the account. The repository grants its reader <strong class="keyword">role</strong> access to the file.</p></div></section><details><summary>Lecture concepts</summary><ol>
+<li><h3><span>Username</span></h3>Which account do you claim?</li>
+<li><h3><span>Authentication</span></h3>Can you prove control of it? A password is one kind of proof.</li>
+<li><h3><span>Authorization</span></h3>May that account edit this project? The app checks its <strong class="keyword">permissions</strong>.</li>
+</ol></details><aside><h3>Try it</h3>A teammate signs in successfully and can read a file. Deleting it is denied. Which decision explains the denial?<details><summary>Show a hint</summary><p>Trace the sequence. At the moment of denial, the app already knows which account is acting.</p></details></aside>
+<button class="next" data-target="1">Next · Password rules and people</button></article>
+<article id="topic-1"><small>Slides 26–33 · Questions 1 and 3</small><h2 tabindex="-1">Password rules and people</h2><p>A password rule changes what people do. Follow the effect all the way to the password they actually choose.</p><section class="scene" data-case="1"><h3>A password change request</h3><p>Compare the reason a service asks for a reset.</p><div class="switch"><button data-choice="0" aria-pressed="true">Scheduled reset</button><button data-choice="1" aria-pressed="false">Known exposure</button></div><div aria-live="polite"><div class="flow"><span class="node">Calendar</span><span class="arrow" aria-hidden="true">→</span><span class="node">Reset requested</span><span class="arrow" aria-hidden="true">→</span><span class="node">User chooses again</span></div><p class="caption">A recurring deadline can encourage a <strong class="keyword">predictable variation</strong>. The outcome depends on what people actually choose.</p></div></section><details><summary>Lecture concepts</summary><ol>
+<li><h3><span>Rule</span></h3>Compare a <strong class="keyword">scheduled reset</strong> with a <strong class="keyword">reset after evidence of a leak</strong>. Which event tells you the old secret is exposed?</li>
+<li><h3><span>Human response</span></h3>Imagine a teammate facing another reset during a busy shift. Would they generate a fresh secret or make a small, memorable edit?</li>
+<li><h3><span>Security outcome</span></h3>Predictability can make guessing easier. A <strong class="keyword">blocklist</strong> can reject common or leaked choices. <strong class="keyword">Rate limiting</strong> slows repeated online attempts.</li>
+</ol></details><aside><h3>Try it</h3>During your own <strong class="keyword">Password Game</strong> session, pause at a rule that changes your strategy. What did it cost you, and what threat would that rule address?<details><summary>Show a hint</summary><p>Record three short notes after reaching Rule 12: the rule, your <strong class="keyword">workaround</strong>, and whether the <strong class="keyword">workaround</strong> helped security. Leave the password itself out.</p></details></aside>
+<p><small>The slides quote an earlier NIST revision. <a href="https://pages.nist.gov/800-63-4/sp800-63b/authenticators/">Read the current password guidance</a>.</small></p>
+<button class="next" data-target="2">Next · Password guessing</button></article>
+<article id="topic-2"><small>Slides 8–25 · Question 2</small><h2 tabindex="-1">Password guessing</h2><p>Three things determine the estimate you make.</p><section class="scene" data-case="2"><h3>Where guesses are checked</h3><p>The same guessing strategy can face different constraints.</p><div class="switch"><button data-choice="0" aria-pressed="true">At login</button><button data-choice="1" aria-pressed="false">Against a leaked hash</button></div><div aria-live="polite"><div class="flow"><span class="node">Candidate</span><span class="arrow" aria-hidden="true">→</span><span class="node">Login service</span><span class="arrow" aria-hidden="true">→</span><span class="node">Rate limit applies</span></div><p class="caption">An <strong class="keyword">online guess</strong> passes through the service, which can delay repeated failures.</p></div></section><details><summary>Lecture concepts</summary><ol>
+<li><h3><span>Choices</span></h3>Count the allowed characters at each position.</li>
+<li><h3><span>Search order</span></h3><strong class="keyword">Brute force</strong> works through combinations. A <strong class="keyword">dictionary attack</strong> gives likely choices priority.</li>
+<li><h3><span>Speed</span></h3>Convert the number of attempts to seconds using the stated guessing rate.</li>
+</ol></details><aside><h3>Try it</h3>Suppose a service halves the rate of attempts. What happens to the time needed for the same number of guesses?<details><summary>Show a hint</summary><p>Keep the <strong class="keyword">search space</strong> fixed and follow the units from attempts to seconds.</p></details></aside>
+<details><summary>Optional math refresher</summary><p>A <strong class="keyword">brute-force search</strong> works through possible values. With A choices per position and L positions, there are A<sup>L</sup> possibilities. Divide by <strong class="keyword">guesses per second</strong> for the time to try them all. With a uniformly random secret and no repeated guesses, a successful guess takes about half that time on average.</p><p>For your exercise, identify the allowed letters and digits, then state whether your estimate describes <strong class="keyword">exhaustive search</strong> or the <strong class="keyword">average case</strong>.</p></details>
+<button class="next" data-target="3">Next · Breach and password reuse</button></article>
+<article id="topic-3"><small>Slides 42 and 51–52 · Questions 6 and 10</small><h2 tabindex="-1">Breach and password reuse</h2><p>Imagine a developer with accounts at a forum and a work dashboard.</p><section class="scene" data-case="3"><h3>One breach, two accounts</h3><p>The forum exposed a <strong class="keyword">credential pair</strong>. Change the work account’s password policy.</p><div class="switch"><button data-choice="0" aria-pressed="true">Password reused</button><button data-choice="1" aria-pressed="false">Unique work password</button></div><div aria-live="polite"><div class="flow"><span class="node">Forum leak</span><span class="arrow" aria-hidden="true">→</span><span class="node">Same pair at work</span><span class="arrow" aria-hidden="true">→</span><span class="node">Password accepted</span></div><p class="caption"><strong class="keyword">Credential stuffing</strong> uses a previously exposed pair. Here the <strong class="keyword">password check</strong> passes. Any <strong class="keyword">additional factor</strong> is a separate check.</p></div></section><details><summary>Lecture concepts</summary><ol>
+<li><h3><span>Forum breach</span></h3>A username and password from the forum become exposed.</li>
+<li><h3><span>Credential stuffing</span></h3>Someone tries already-exposed account details at another service. <strong class="keyword">Reuse</strong> makes the same pair useful there.</li>
+<li><h3><span>Password manager</span></h3>An <strong class="keyword">encrypted vault</strong> can generate, store and fill a different password for each account. A <strong class="keyword">unique work password</strong> breaks the link between these two accounts.</li>
+</ol></details><aside><h3>Try it</h3>Sketch the same breach twice, once with <strong class="keyword">reuse</strong> and once with unique passwords. Which event changes at the work dashboard?<details><summary>Show a hint</summary><p>For the workplace question, build your own argument from one employee habit, one manager feature, and one company-wide consequence. Consider how employees would protect and recover access to the vault.</p></details></aside>
+<button class="next" data-target="4">Next · Factors and one-time codes</button></article>
+<article id="topic-4"><small>Slides 34–40 · Questions 7 and 8</small><h2 tabindex="-1">Factors and one-time codes</h2><p>A factor describes what evidence a sign-in relies on. Count the distinct kinds of evidence.</p><section class="scene" data-case="4"><h3>Evidence at a door</h3><p>Change the evidence requested at the second check.</p><div class="switch"><button data-choice="0" aria-pressed="true">Two secrets</button><button data-choice="1" aria-pressed="false">Secret and badge</button></div><div aria-live="polite"><div class="flow"><span class="node">Memorized PIN</span><span class="arrow" aria-hidden="true">→</span><span class="node">Memorized phrase</span><span class="arrow" aria-hidden="true">→</span><span class="node">One factor type</span></div><p class="caption">Both checks draw on <strong class="keyword">knowledge</strong>. Two steps can rely on one kind of evidence.</p></div></section><details><summary>Lecture concepts</summary><ol>
+<li><h3><span>Knowledge · know</span></h3>A secret the account holder can recall.</li>
+<li><h3><span>Possession · have</span></h3>Control of an enrolled object, such as a security key or a code-generating device.</li>
+<li><h3><span>Inherence · are</span></h3>A measurable physical or behavioral characteristic used to recognize someone.</li>
+</ol></details><aside><h3>Try it</h3>A door checks a <strong class="keyword">memorized secret</strong> twice. Another checks a <strong class="keyword">memorized secret</strong> and a <strong class="keyword">registered badge</strong>. Which door checks two factors?<details><summary>Show a hint</summary><p><strong class="keyword">2FA</strong> requires <strong class="keyword">two distinct factor types</strong>. <strong class="keyword">MFA</strong> requires at least two. For the course prompts, name a type of evidence only. Keep personal secrets and biometric data private.</p></details></aside>
+<button class="next" data-target="5">Next · Phishing and interception</button></article>
+<article id="topic-5"><small>Slides 37–48 · Question 9</small><h2 tabindex="-1">Phishing and interception</h2><p>Picture a message about an urgent shared document. The logo looks familiar. What evidence establishes who sent it or where the link goes?</p><section class="scene" data-case="5"><h3>A familiar sign-in screen</h3><p>A lookalike site asks the browser to sign in.</p><div class="switch"><button data-choice="0" aria-pressed="true">Typed one-time code</button><button data-choice="1" aria-pressed="false">Site-bound passkey</button></div><div aria-live="polite"><div class="flow"><span class="node">User types code</span><span class="arrow" aria-hidden="true">→</span><span class="node">Lookalike site</span><span class="arrow" aria-hidden="true">→</span><span class="node">Code exposed</span></div><p class="caption">A short lifetime limits how long the code is useful. A deceptive site can still receive a <strong class="keyword">manually entered code</strong> within that window.</p></div></section><details><summary>Lecture concepts</summary><ol>
+<li><h3><span>Persuasion</span></h3><strong class="keyword">Social engineering</strong> uses trust, urgency or familiarity to influence a person. <strong class="keyword">Phishing</strong> uses deceptive communications to draw them into an unsafe action.</li>
+<li><h3><span>Lookalike sign-in</span></h3>A convincing page can ask for both a password and an <strong class="keyword">OTP</strong>, a code intended for one use. An attacker may relay a still-valid code.</li>
+<li><h3><span>Independent check</span></h3>Open the known service directly and look for the request there. A <strong class="keyword">passkey</strong> binds sign-in to the intended service.</li>
+</ol></details><aside><h3>Try it</h3>A message arrives just when a real deadline is approaching. Which clues feel reassuring, and which clues could you verify <strong class="keyword">independently</strong>?<details><summary>Show a hint</summary><p>Think about what the mail filter can observe and what only the recipient knows. Then identify one check that still works when the message looks polished.</p></details></aside>
+<button class="next" data-target="6">Next · Other account risks</button></article>
+<article id="topic-6"><small>Slides 40–48</small><h2 tabindex="-1">Other account risks</h2><p>Locate where each risk acts during sign-in.</p><section class="scene" data-case="6"><h3>A phone number changes hands</h3><p>The carrier has redirected the number to another SIM.</p><div class="switch"><button data-choice="0" aria-pressed="true">SMS code</button><button data-choice="1" aria-pressed="false">Authenticator app</button></div><div aria-live="polite"><div class="flow"><span class="node">Service sends text</span><span class="arrow" aria-hidden="true">→</span><span class="node">Carrier routes it</span><span class="arrow" aria-hidden="true">→</span><span class="node">Replacement SIM</span></div><p class="caption">Control of the number determines where a new text goes. <strong class="keyword">SIM swapping</strong> changes that destination.</p></div></section><details><summary>Lecture concepts</summary><ol>
+<li><h3><span>Phone number · SIM swapping</span></h3>A carrier transfers the number to a SIM controlled by someone else. Texted sign-in codes can reach that person.</li>
+<li><h3><span>Device · keylogging</span></h3>Software or hardware records <strong class="keyword">keystrokes</strong> as someone types.</li>
+<li><h3><span>Connection · machine-in-the-middle</span></h3>An intermediary secretly <strong class="keyword">intercepts or relays</strong> communication between two parties.</li>
+</ol></details><aside><h3>Try it</h3>If a phone number is transferred to a different SIM, which is directly affected: a <strong class="keyword">texted code</strong> or a code generated locally by an <strong class="keyword">authenticator app</strong>?<details><summary>Show a hint</summary><p>Trace the delivery path of each code. Which path depends on the carrier routing the number?</p></details></aside>
+<button class="next" data-target="7">Next · Ways to sign in</button></article>
+<article id="topic-7"><small>Slides 49–53</small><h2 tabindex="-1">Ways to sign in</h2><p>Three familiar sign-in experiences rely on different mechanisms.</p><section class="scene" data-case="7"><h3>Who vouches for the login?</h3><p>Follow the evidence to the application.</p><div class="switch"><button data-choice="0" aria-pressed="true">Single sign-on</button><button data-choice="1" aria-pressed="false">Passkey</button></div><div aria-live="polite"><div class="flow"><span class="node">Identity provider</span><span class="arrow" aria-hidden="true">→</span><span class="node">Signed assertion</span><span class="arrow" aria-hidden="true">→</span><span class="node">App verifies issuer</span></div><p class="caption">In this SSO example the application trusts a statement issued for it by the <strong class="keyword">identity provider</strong>. It still enforces its own <strong class="keyword">permissions</strong>.</p></div></section><details><summary>Lecture concepts</summary><ol>
+<li><h3><span>Password manager</span></h3>The vault supplies the saved credential for the matching site.</li>
+<li><h3><span>Single sign-on · SSO</span></h3>Several apps trust one <strong class="keyword">identity provider</strong> to authenticate you. Each app can still set its own <strong class="keyword">permissions</strong>.</li>
+<li><h3><span>Passkey</span></h3>Your device uses a <strong class="keyword">private key</strong> to sign a <strong class="keyword">fresh challenge</strong> for the matching service. The service verifies the signature using its <strong class="keyword">public key</strong>.</li>
+</ol></details><aside><h3>Try it</h3>An app accepts your company sign-in. Another asks your device to approve a <strong class="keyword">passkey</strong>. What proof does each app rely on?<details><summary>Show a hint</summary><p>Follow who verifies the identity and whether a reusable password needs to be entered at that app.</p></details></aside>
+<button class="next" data-target="0">Return to identity and access</button></article>
+<section id="review"><h2>What can you explain?</h2><p>For each term, recall one event and explain why it happened. Tick the terms you can explain.</p><div class="review-tools"><p id="total" aria-live="polite"></p><button class="jump" id="cover" aria-pressed="false">Hide definitions</button></div><details><summary>Identity and access</summary><label><input type="checkbox" data-term="0-0"><strong>Username</strong> <span>Names the claimed account.</span></label><label><input type="checkbox" data-term="0-1"><strong>Authentication</strong> <span>Checks proof of account control.</span></label><label><input type="checkbox" data-term="0-2"><strong>Authorization</strong> <span>Checks permission for an action on a resource.</span></label><button class="jump" data-topic="0">Revisit this case ↑</button></details><details><summary>Password rules and people</summary><label><input type="checkbox" data-term="1-0"><strong>Password rotation</strong> <span>Replacing a secret on a schedule or after evidence of compromise.</span></label><label><input type="checkbox" data-term="1-1"><strong>Password blocklist</strong> <span>Rejects commonly used or exposed choices.</span></label><label><input type="checkbox" data-term="1-2"><strong>Rate limiting</strong> <span>Constrains repeated online attempts.</span></label><label><input type="checkbox" data-term="1-3"><strong>Usability–security trade-off</strong> <span>A rule can change user behavior in ways that alter its security benefit.</span></label><button class="jump" data-topic="1">Revisit this case ↑</button></details><details><summary>Password guessing</summary><label><input type="checkbox" data-term="2-0"><strong>Search space</strong> <span>All candidates allowed by the stated rules.</span></label><label><input type="checkbox" data-term="2-1"><strong>Brute force</strong> <span>Systematic enumeration of candidates.</span></label><label><input type="checkbox" data-term="2-2"><strong>Dictionary attack</strong> <span>Prioritizes likely passwords.</span></label><label><input type="checkbox" data-term="2-3"><strong>Password hash</strong> <span>A derived value used to verify a candidate secret.</span></label><button class="jump" data-topic="2">Revisit this case ↑</button></details><details><summary>Breach and password reuse</summary><label><input type="checkbox" data-term="3-0"><strong>Credential stuffing</strong> <span>Testing exposed credential pairs at other services.</span></label><label><input type="checkbox" data-term="3-1"><strong>Password reuse</strong> <span>Sharing a secret across accounts links their exposure.</span></label><label><input type="checkbox" data-term="3-2"><strong>Password manager</strong> <span>A vault that can generate, store and fill unique credentials.</span></label><button class="jump" data-topic="3">Revisit this case ↑</button></details><details><summary>Factors and one-time codes</summary><label><input type="checkbox" data-term="4-0"><strong>Knowledge factor</strong> <span>Evidence based on a remembered secret.</span></label><label><input type="checkbox" data-term="4-1"><strong>Possession factor</strong> <span>Evidence of control of an enrolled object or key.</span></label><label><input type="checkbox" data-term="4-2"><strong>Inherence factor</strong> <span>Evidence based on a physical or behavioral characteristic.</span></label><label><input type="checkbox" data-term="4-3"><strong>2FA and MFA</strong> <span>Two-factor authentication requires two distinct factor types. Multi-factor authentication requires at least two.</span></label><label><input type="checkbox" data-term="4-4"><strong>One-time password (OTP)</strong> <span>A passcode intended for one successful use.</span></label><button class="jump" data-topic="4">Revisit this case ↑</button></details><details><summary>Phishing and interception</summary><label><input type="checkbox" data-term="5-0"><strong>Social engineering</strong> <span>Manipulating a person into an unsafe action.</span></label><label><input type="checkbox" data-term="5-1"><strong>Phishing</strong> <span>Deceptive communication that impersonates a trusted source.</span></label><label><input type="checkbox" data-term="5-2"><strong>Phishing resistance</strong> <span>A protocol property that prevents a deceptive verifier from obtaining usable authentication proof.</span></label><button class="jump" data-topic="5">Revisit this case ↑</button></details><details><summary>Other account risks</summary><label><input type="checkbox" data-term="6-0"><strong>SIM swapping</strong> <span>Moving a number to a SIM controlled by another party.</span></label><label><input type="checkbox" data-term="6-1"><strong>Keylogging</strong> <span>Recording input as a user types.</span></label><label><input type="checkbox" data-term="6-2"><strong>Machine-in-the-middle</strong> <span>Secretly intercepting or relaying communication between parties.</span></label><button class="jump" data-topic="6">Revisit this case ↑</button></details><details><summary>Ways to sign in</summary><label><input type="checkbox" data-term="7-0"><strong>Single sign-on (SSO)</strong> <span>Multiple applications rely on one identity provider.</span></label><label><input type="checkbox" data-term="7-1"><strong>Identity provider</strong> <span>The service that authenticates a user and vouches for that identity.</span></label><label><input type="checkbox" data-term="7-2"><strong>Passkey</strong> <span>A site-bound public-key credential.</span></label><label><input type="checkbox" data-term="7-3"><strong>Challenge–response</strong> <span>A fresh challenge is signed and the signature verified to demonstrate control of the private key.</span></label><button class="jump" data-topic="7">Revisit this case ↑</button></details></section></main><script>
+const tabs = Array.from(document.querySelectorAll("nav button"));
+const topics = Array.from(document.querySelectorAll("article"));
+function selectTopic(index, focusHeading) {
+  topics.forEach((topic, i) => { topic.hidden = i !== index; });
+  tabs.forEach((tab, i) => tab.setAttribute("aria-pressed", String(i === index)));
+  if (focusHeading) topics[index].querySelector("h2").focus();
+}
+tabs.forEach((tab, i) => tab.addEventListener("click", () => selectTopic(i, true)));
+document.querySelectorAll(".next").forEach(button => button.addEventListener("click", () => selectTopic(Number(button.dataset.target), true)));
+const cases = [[[["Teammate", "Session verified", "Read allowed"], ["Teammate", "Session verified", "Delete denied"]], [["", "Authentication", " establishes the account. The repository grants its reader ", "role", " access to the file."], ["", "Authorization", " evaluates the operation and resource. The reader ", "role", " lacks delete permission even though the session is valid."]]], [[["Calendar", "Reset requested", "User chooses again"], ["Breach evidence", "Replace secret", "Old password retired"]], [["A recurring deadline can encourage a ", "predictable variation", ". The outcome depends on what people actually choose."], ["Replacing an ", "exposed password", " removes its future value at this service. Other accounts that reused it need separate attention."]]], [[["Candidate", "Login service", "Rate limit applies"], ["Candidate", "Hash comparison", "Local cost per guess"]], [["An ", "online guess", " passes through the service, which can delay repeated failures."], ["A ", "hash", " is a stored fingerprint computed from the password. After a ", "hash leak", ", guesses can be checked away from the login service. A costly ", "password-hashing function", " increases the work per guess."]]], [[["Forum leak", "Same pair at work", "Password accepted"], ["Forum leak", "Same pair at work", "Password rejected"]], [["", "Credential stuffing", " uses a previously exposed pair. Here the ", "password check", " passes. Any ", "additional factor", " is a separate check."], ["A ", "password manager", " can supply a unique secret for each site. The ", "exposed forum pair", " fails the work account’s ", "password check", "."]]], [[["Memorized PIN", "Memorized phrase", "One factor type"], ["Memorized PIN", "Enrolled badge", "Two factor types"]], [["Both checks draw on ", "knowledge", ". Two steps can rely on one kind of evidence."], ["The badge adds ", "possession", ". Assuming ", "independent checks", ", learning the secret alone leaves the badge requirement unsatisfied."]]], [[["User types code", "Lookalike site", "Code exposed"], ["Browser checks site", "Domain mismatch", "Proof withheld"]], [["A short lifetime limits how long the code is useful. A deceptive site can still receive a ", "manually entered code", " within that window."], ["The browser enforces which site may use the credential. A ", "lookalike domain", " cannot request a valid signature for the real service."]]], [[["Service sends text", "Carrier routes it", "Replacement SIM"], ["Enrolled device", "Local generation", "Original app"]], [["Control of the number determines where a new text goes. ", "SIM swapping", " changes that destination."], ["The app computes its code from an ", "enrolled secret", ". Moving the number alone does not transfer that secret."]]], [[["Identity provider", "Signed assertion", "App verifies issuer"], ["Authenticator", "Signed challenge", "Site verifies key"]], [["In this SSO example the application trusts a statement issued for it by the ", "identity provider", ". It still enforces its own ", "permissions", "."], ["The site issues a ", "fresh challenge", ". Its ", "registered public key", " verifies the response. Freshness prevents an old signature from satisfying a new challenge."]]]];
+document.querySelectorAll('.scene').forEach(scene => {
+  const [paths, explanations] = cases[Number(scene.dataset.case)];
+  const buttons = scene.querySelectorAll('button');
+  buttons.forEach((button, index) => button.addEventListener('click', () => {
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+    scene.querySelectorAll('.node').forEach((node, step) => node.textContent = paths[index][step]);
+    const captionParts = explanations[index].map((part, fragmentIndex) => {
+      if (fragmentIndex % 2 === 0) return document.createTextNode(part);
+      const term = document.createElement('strong');
+      term.className = 'keyword';
+      term.textContent = part;
+      return term;
+    });
+    scene.querySelector('.caption').replaceChildren(...captionParts);
+  }));
+});
+document.querySelectorAll('.jump[data-topic]').forEach(button => button.onclick = () => selectTopic(Number(button.dataset.topic), true));
+const checks = [...document.querySelectorAll('[data-term]')];
+function tally() {
+  document.getElementById('total').textContent = checks.filter(c => c.checked).length + ' of ' + checks.length + ' terms marked';
+}
+checks.forEach(c => {
+  const key = 'cs50-accounts-review-v1-' + c.dataset.term;
+  try { c.checked = localStorage.getItem(key) === 'yes'; } catch {}
+  c.onchange = () => { try { localStorage.setItem(key, c.checked ? 'yes' : 'no'); } catch {} tally(); };
+});
+const cover = document.getElementById('cover');
+cover.onclick = () => {
+  const hide = cover.getAttribute('aria-pressed') === 'false';
+  cover.setAttribute('aria-pressed', String(hide));
+  cover.textContent = hide ? 'Show definitions' : 'Hide definitions';
+  document.querySelectorAll('#review label span').forEach(span => span.hidden = hide);
+};
+tally();
+selectTopic(0, false);
+</script></html>
