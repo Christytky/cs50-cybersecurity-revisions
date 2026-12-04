@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Securing Accounts · Interactive mind map</title>
+<style>:root {
+  color-scheme: light;
+  --ink: #251b36;
+  --soft: #533e65;
+  --paper: #faf6ee;
+  --white: #fffdf8;
+  --lavender: #d8c7fa;
+  --lime: #e4fa89;
+  --edge: 2px solid var(--ink);
+  --font: "Avenir Next", "Century Gothic", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; color: var(--ink); background: var(--paper); font: 500 1rem/1.5 var(--font); }
+::selection { background: var(--lavender); color: var(--ink); }
+:focus-visible { outline: 3px solid #64269f; outline-offset: 4px; }
+main { max-width: 1320px; margin: auto; padding: clamp(12px, 3vw, 34px); }
+h1, h2, h3, p, dl, dd { margin: 0; }
+h1, h2, h3 { line-height: 1.1; letter-spacing: -.04em; font-weight: 800; text-wrap: balance; }
+h1 { font-size: clamp(2.65rem, 7vw, 5.6rem); }
+h2 { font-size: clamp(1.5rem, 3vw, 2.2rem); }
+h3 { font-size: 1.15rem; }
+a { color: var(--ink); text-underline-offset: .2em; }
+button { font: inherit; color: inherit; cursor: pointer; }
+header {
+  background: var(--lavender);
+  padding: clamp(1rem, 3vw, 2rem);
+  border: var(--edge);
+  border-radius: 17px;
+  box-shadow: 4px 4px 0 var(--ink);
+  margin-bottom: 1.65rem;
+}
+header .course { font-weight: 750; display: block; margin-top: .65rem; }
+header p { margin-top: .4rem; max-width: 63ch; }
+.guide-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: .95rem;
+  padding: .4rem .85rem;
+  border: var(--edge);
+  border-radius: 6px;
+  background: var(--white);
+  font-weight: 750;
+  text-decoration: none;
+}
+.guide-link:hover { background: #f0e8ff; }
+.marker {
+  background: linear-gradient(transparent 63%, var(--lime) 63%, var(--lime) 96%, transparent 96%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.study { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, .47fr); gap: 1rem; align-items: start; }
+.board, .detail, .traces {
+  min-width: 0;
+  background: var(--white);
+  border: var(--edge);
+  border-radius: 14px;
+}
+.board { padding: clamp(.85rem, 2vw, 1.2rem); }
+.board-head, .detail-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .8rem;
+  flex-wrap: wrap;
+  margin-bottom: .8rem;
+}
+.heading-note { color: var(--soft); display: block; margin-top: .25rem; font-size: .9rem; }
+.node-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(105px, auto));
+  gap: clamp(11px, 2.2vw, 28px);
+  position: relative;
+  isolation: isolate;
+  padding: .65rem;
+  border-radius: 9px;
+  background-color: #f4edf8;
+  background-image: radial-gradient(#c8b5d6 1px, transparent 1px);
+  background-size: 13px 13px;
+}
+.spokes { pointer-events: none; position: absolute; inset: 0; z-index: -1; }
+.spoke {
+  position: absolute;
+  height: 3px;
+  background: #ab93bc;
+  transform-origin: left center;
+  border-radius: 2px;
+}
+.spoke.is-traced { height: 4px; background: #63378b; }
+.spoke.is-selected { height: 5px; background: var(--ink); z-index: 1; }
+.branch, .hub {
+  position: relative;
+  min-width: 0;
+  border: var(--edge);
+  align-content: center;
+  padding: .74rem;
+  border-radius: 11px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.branch {
+  background: var(--branch);
+  grid-area: var(--map-row) / var(--map-col);
+  display: grid;
+  gap: .3rem;
+  transition: box-shadow .18s ease, transform .18s ease;
+}
+.branch:hover { box-shadow: 2px 2px 0 var(--ink); transform: translate(-1px, -1px); }
+.branch[aria-pressed="true"] { box-shadow: 4px 4px 0 var(--ink); transform: translate(-2px, -2px); }
+.branch[data-traced="true"] { outline: 2px dashed #75459f; outline-offset: 3px; }
+.branch:focus-visible { outline: 3px solid #64269f; outline-offset: 5px; }
+.branch:focus-visible[data-traced="true"] { outline-style: solid; }
+.branch strong { font-size: clamp(.93rem, 1.7vw, 1.14rem); line-height: 1.16; }
+.branch small { font-size: .77rem; color: #3e304a; line-height: 1.28; }
+.hub {
+  grid-area: 2 / 2;
+  background: var(--ink);
+  color: #fffdf8;
+  padding: .6rem;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+.hub strong { line-height: 1.1; font-size: clamp(.95rem, 2.25vw, 1.55rem); }
+.hub small { color: var(--lime); margin-top: .25rem; font-size: .75rem; font-weight: 750; }
+.detail { padding: 1rem; }
+.detail-head { align-items: flex-start; }
+.detail-note {
+  background: var(--branch);
+  border-radius: 6px;
+  padding: .75rem;
+  margin-block: .65rem;
+  font-size: .95rem;
+}
+.detail dt { font-weight: 800; line-height: 1.25; }
+.detail dt span {
+  background: linear-gradient(transparent 60%, var(--branch) 60%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.detail dd { color: #443354; font-size: .91rem; margin-top: .18rem; }
+.detail dl > div { border-bottom: 1px solid #e1d8e7; padding: .57rem 0; }
+.detail dd:last-child { padding-bottom: .1rem; }
+.recall-prompt { margin-top: .7rem; font-size: .9rem; }
+.recall-prompt strong { background: var(--lime); }
+.control, .trace-stage {
+  background: var(--white);
+  border: var(--edge);
+  border-radius: 7px;
+  padding: .4rem .65rem;
+  min-height: 44px;
+  font-size: .875rem;
+  font-weight: 750;
+  line-height: 1.5;
+}
+.control:hover, .trace-stage:hover { background: var(--lavender); }
+.control[aria-pressed="true"] { background: var(--ink); color: var(--white); }
+.traces { margin-top: 1rem; padding: clamp(.85rem, 2vw, 1.25rem); }
+.trace-switch { display: flex; gap: .45rem; flex-wrap: wrap; margin: .75rem 0; }
+.trace-flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: .45rem; }
+.trace-stage {
+  background: var(--stage);
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  text-align: left;
+}
+.trace-stage em { font-size: .75rem; color: #513e62; font-style: normal; }
+.arrow { align-self: center; color: var(--soft); font-weight: 800; }
+.trace-cue { margin-top: .55rem; color: var(--soft); font-size: .92rem; max-width: 65ch; }
+footer { margin-top: .9rem; font-size: .85rem; color: var(--soft); }
+footer a + a { margin-left: .9rem; }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (max-width: 940px) {
+  .study { grid-template-columns: 1fr; }
+  .detail dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1rem; }
+}
+@media (max-width: 480px) {
+  .node-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto; }
+  .node-grid .branch { grid-area: auto; }
+  .hub { grid-area: 1 / 1 / 2 / span 2; min-height: 60px; }
+  .spokes { display: none; }
+  .branch { min-height: 82px; }
+  .detail dl { grid-template-columns: 1fr; }
+  .trace-flow { display: grid; grid-template-columns: 1fr; }
+  .arrow { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .branch { transition: none; }
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Securing <span class="marker">accounts</span></h1>
+<small class="course">CS50 Cybersecurity · Lecture 0</small>
+<p>Open a branch to study its terms, or trace a scenario to see how the concepts connect.</p>
+<a class="guide-link" href="index.html">Read lecture guide</a>
+</header>
+<div class="study">
+<section class="board" id="mind-map" aria-labelledby="map-heading">
+<div class="board-head"><div><h2 id="map-heading" tabindex="-1">Mind map</h2><span class="heading-note">Select one of the eight branches.</span></div></div>
+<div class="node-grid">
+<div class="spokes" aria-hidden="true"><span class="spoke" data-spoke="0"></span>
+<span class="spoke" data-spoke="1"></span>
+<span class="spoke" data-spoke="2"></span>
+<span class="spoke" data-spoke="3"></span>
+<span class="spoke" data-spoke="4"></span>
+<span class="spoke" data-spoke="5"></span>
+<span class="spoke" data-spoke="6"></span>
+<span class="spoke" data-spoke="7"></span>
+</div>
+<div class="hub"><strong>Securing accounts</strong><small>Lecture 0</small></div>
+<button class="branch" type="button" style="--branch:#dfd0fb;--map-row:1;--map-col:2" aria-controls="branch-0" aria-pressed="true"><strong>Identity &amp; access</strong><small>Username · authentication · authorization</small></button>
+<button class="branch" type="button" style="--branch:#ffdfad;--map-row:1;--map-col:3" aria-controls="branch-1" aria-pressed="false"><strong>Password policy &amp; recovery</strong><small>Reset policy · blocklist · recovery</small></button>
+<button class="branch" type="button" style="--branch:#f6cee4;--map-row:2;--map-col:3" aria-controls="branch-2" aria-pressed="false"><strong>Password guessing</strong><small>Brute force · dictionary · hash</small></button>
+<button class="branch" type="button" style="--branch:#d9f39d;--map-row:3;--map-col:3" aria-controls="branch-3" aria-pressed="false"><strong>Reuse &amp; password managers</strong><small>Credential stuffing · unique passwords · vault</small></button>
+<button class="branch" type="button" style="--branch:#c7e5fc;--map-row:3;--map-col:2" aria-controls="branch-4" aria-pressed="false"><strong>Factors &amp; codes</strong><small>Know · have · are · OTP</small></button>
+<button class="branch" type="button" style="--branch:#f8cbd4;--map-row:3;--map-col:1" aria-controls="branch-5" aria-pressed="false"><strong>Phishing &amp; social engineering</strong><small>Trust · lookalike sites · site matching</small></button>
+<button class="branch" type="button" style="--branch:#bfe9d2;--map-row:2;--map-col:1" aria-controls="branch-6" aria-pressed="false"><strong>Device &amp; network risks</strong><small>SIM swapping · keylogging · interception</small></button>
+<button class="branch" type="button" style="--branch:#e8d2f6;--map-row:1;--map-col:1" aria-controls="branch-7" aria-pressed="false"><strong>SSO &amp; passkeys</strong><small>Identity provider · signed proof · fresh challenge</small></button>
+</div>
+</section>
+<aside class="detail" aria-labelledby="current-branch">
+<div class="detail-head">
+<div><h2 id="current-branch" tabindex="-1">Identity &amp; access</h2><span id="branch-reference" class="heading-note">Slides 4–7</span></div>
+<button class="control" type="button" id="definition-toggle" aria-pressed="false">Hide definitions</button>
+</div>
+<p class="sr-only" id="map-status" aria-live="polite"></p>
+<div class="branch-panel" id="branch-0" style="--branch:#dfd0fb" data-reference="Slides 4–7">
+<p class="detail-note">On a shared project, a valid session establishes the account. The app still checks whether the account can delete a file.</p>
+<dl>
+<div><dt><span>Username</span></dt><dd>Names the claimed account.</dd></div>
+<div><dt><span>Authentication</span></dt><dd>Checks proof of account control.</dd></div>
+<div><dt><span>Authorization</span></dt><dd>Checks permission for an action on a resource.</dd></div>
+</dl>
+</div>
+<div class="branch-panel" id="branch-1" style="--branch:#ffdfad" data-reference="Slides 26–33 · Questions 1 and 3" hidden>
+<p class="detail-note">A scheduled reset can encourage predictable changes. A recovery check deserves the same scrutiny as the usual sign-in because it can restore control of the same account.</p>
+<dl>
+<div><dt><span>Password rotation</span></dt><dd>Replacing a secret on a schedule or after evidence of compromise.</dd></div>
+<div><dt><span>Password blocklist</span></dt><dd>Rejects commonly used or exposed choices.</dd></div>
+<div><dt><span>Rate limiting</span></dt><dd>Constrains repeated online attempts.</dd></div>
+<div><dt><span>Usability–security trade-off</span></dt><dd>A rule can change user behavior in ways that alter its security benefit.</dd></div>
+<div><dt><span>Password hint</span></dt><dd>A memory cue that can give away information about a secret if visible before sign-in.</dd></div>
+<div><dt><span>Account recovery</span></dt><dd>An alternate way to regain account access after losing usual sign-in evidence.</dd></div>
+</dl>
+</div>
+<div class="branch-panel" id="branch-2" style="--branch:#f6cee4" data-reference="Slides 8–25 · Question 2" hidden>
+<p class="detail-note">A login service can slow failed attempts. If password hashes leak, guesses can be checked away from that service, where the cost of the hashing function matters.</p>
+<dl>
+<div><dt><span>Search space</span></dt><dd>All candidates allowed by the stated rules.</dd></div>
+<div><dt><span>Brute force</span></dt><dd>Systematic enumeration of candidates.</dd></div>
+<div><dt><span>Dictionary attack</span></dt><dd>Prioritizes likely passwords.</dd></div>
+<div><dt><span>Password hash</span></dt><dd>A derived value used to verify a candidate secret.</dd></div>
+</dl>
+</div>
+<div class="branch-panel" id="branch-3" style="--branch:#d9f39d" data-reference="Slides 42 and 51–52 · Questions 6 and 10" hidden>
+<p class="detail-note">A credential leaked from a forum can also open a work account when the same pair works on both. A manager helps keep site credentials distinct. Its vault needs its own protection.</p>
+<dl>
+<div><dt><span>Credential stuffing</span></dt><dd>Testing exposed credential pairs at other services.</dd></div>
+<div><dt><span>Password reuse</span></dt><dd>Sharing a secret across accounts links their exposure.</dd></div>
+<div><dt><span>Password manager</span></dt><dd>A vault that can generate, store and fill unique credentials.</dd></div>
+<div><dt><span>Password vault</span></dt><dd>The protected store that holds a manager’s saved credentials.</dd></div>
+</dl>
+</div>
+<div class="branch-panel" id="branch-4" style="--branch:#c7e5fc" data-reference="Slides 34–40 · Questions 7 and 8" hidden>
+<p class="detail-note">A password plus a code from an enrolled app can draw on two factor types. An authenticator app and the verifier can each derive the current code from a shared secret and the time.</p>
+<dl>
+<div><dt><span>Knowledge factor</span></dt><dd>Evidence based on a remembered secret.</dd></div>
+<div><dt><span>Possession factor</span></dt><dd>Evidence of control of an enrolled object or key.</dd></div>
+<div><dt><span>Inherence factor</span></dt><dd>Evidence based on a physical or behavioral characteristic.</dd></div>
+<div><dt><span>2FA and MFA</span></dt><dd>Two-factor authentication requires two distinct factor types. Multi-factor authentication requires at least two.</dd></div>
+<div><dt><span>One-time password (OTP)</span></dt><dd>A passcode intended for one successful use.</dd></div>
+<div><dt><span>TOTP</span></dt><dd>A time-based one-time password derived from an enrolled secret and the current time window.</dd></div>
+</dl>
+</div>
+<div class="branch-panel" id="branch-5" style="--branch:#f8cbd4" data-reference="Slides 37–48 · Question 9" hidden>
+<p class="detail-note">A familiar sign-in page can persuade someone to type a code on the wrong site. A passkey binds the authentication proof to the intended service.</p>
+<dl>
+<div><dt><span>Social engineering</span></dt><dd>Manipulating a person into an unsafe action.</dd></div>
+<div><dt><span>Phishing</span></dt><dd>Deceptive communication that impersonates a trusted source.</dd></div>
+<div><dt><span>Phishing resistance</span></dt><dd>A protocol property that prevents a deceptive verifier from obtaining usable authentication proof.</dd></div>
+<div><dt><span>Site matching</span></dt><dd>A password manager compares the current site with the site associated with a saved credential.</dd></div>
+</dl>
+</div>
+<div class="branch-panel" id="branch-6" style="--branch:#bfe9d2" data-reference="Slides 40–48" hidden>
+<p class="detail-note">Trace where the exposure happens. SIM swapping changes where texts go, keylogging captures input at the device, and an intermediary can intercept communication.</p>
+<dl>
+<div><dt><span>SIM swapping</span></dt><dd>Moving a number to a SIM controlled by another party.</dd></div>
+<div><dt><span>Keylogging</span></dt><dd>Recording input as a user types.</dd></div>
+<div><dt><span>Machine-in-the-middle</span></dt><dd>Secretly intercepting or relaying communication between parties.</dd></div>
+</dl>
+</div>
+<div class="branch-panel" id="branch-7" style="--branch:#e8d2f6" data-reference="Slides 49–53" hidden>
+<p class="detail-note">In SSO, an app relies on a statement from an identity provider. With a passkey, the service verifies a fresh signature using the registered public key.</p>
+<dl>
+<div><dt><span>Single sign-on (SSO)</span></dt><dd>Multiple applications rely on one identity provider.</dd></div>
+<div><dt><span>Identity provider</span></dt><dd>The service that authenticates a user and vouches for that identity.</dd></div>
+<div><dt><span>Passkey</span></dt><dd>A site-bound public-key credential.</dd></div>
+<div><dt><span>Challenge–response</span></dt><dd>A fresh challenge is signed and the signature verified to demonstrate control of the private key.</dd></div>
+</dl>
+</div>
+<p class="recall-prompt"><strong>Recall check</strong> Explain what one defense protects against and what it still depends on.</p>
+<p class="recall-prompt"><a href="#map-heading">Back to the map</a></p>
+</aside></div>
+<section class="traces" aria-labelledby="trace-heading">
+<h2 id="trace-heading">Trace a scenario</h2>
+<p class="heading-note">Select a scenario to highlight related branches. Select a step to inspect its terms.</p>
+<div class="trace-switch" role="group" aria-label="Scenarios">
+<button class="control" type="button" data-trace="0" aria-controls="trace-0" aria-pressed="false">A reused password leaks</button>
+<button class="control" type="button" data-trace="1" aria-controls="trace-1" aria-pressed="false">A lookalike site asks for a code</button>
+<button class="control" type="button" data-trace="2" aria-controls="trace-2" aria-pressed="false">A number moves to another SIM</button>
+<button class="control" type="button" data-trace="3" aria-controls="trace-3" aria-pressed="false">Repeated guesses at sign-in</button>
+<button class="control" type="button" data-trace="4" aria-controls="trace-4" aria-pressed="false">An app uses company sign-in</button>
+</div>
+<div class="trace-panel" id="trace-0" data-branches="3" hidden>
+<div class="trace-flow">
+<button class="trace-stage" type="button" data-go="3" style="--stage:#d9f39d"><em>Step 1</em> A forum credential leaks</button>
+<span class="arrow" aria-hidden="true">→</span>
+<button class="trace-stage" type="button" data-go="3" style="--stage:#d9f39d"><em>Step 2</em> The same credential is tried at work</button>
+<span class="arrow" aria-hidden="true">→</span>
+<button class="trace-stage" type="button" data-go="3" style="--stage:#d9f39d"><em>Step 3</em> A unique work password breaks the link</button>
+</div>
+<p class="trace-cue">Where would a password manager change this sequence?</p></div>
+<div class="trace-panel" id="trace-1" data-branches="5,4,7" hidden>
+<div class="trace-flow">
+<button class="trace-stage" type="button" data-go="5" style="--stage:#f8cbd4"><em>Step 1</em> A lookalike page requests sign-in</button>
+<span class="arrow" aria-hidden="true">→</span>
+<button class="trace-stage" type="button" data-go="4" style="--stage:#c7e5fc"><em>Step 2</em> A typed one-time code can be exposed</button>
+<span class="arrow" aria-hidden="true">→</span>
+<button class="trace-stage" type="button" data-go="7" style="--stage:#e8d2f6"><em>Step 3</em> Site binding blocks a valid passkey response</button>
+</div>
+<p class="trace-cue">Which step depends on the person checking the page, and which step can the browser enforce?</p></div>
+<div class="trace-panel" id="trace-2" data-branches="6,4" hidden>
+<div class="trace-flow">
+<button class="trace-stage" type="button" data-go="6" style="--stage:#bfe9d2"><em>Step 1</em> The phone number points to a different SIM</button>
+<span class="arrow" aria-hidden="true">→</span>
+<button class="trace-stage" type="button" data-go="4" style="--stage:#c7e5fc"><em>Step 2</em> New texts follow the number</button>
+<span class="arrow" aria-hidden="true">→</span>
+<button class="trace-stage" type="button" data-go="4" style="--stage:#c7e5fc"><em>Step 3</em> An enrolled app still creates its code locally</button>
+</div>
+<p class="trace-cue">What changed at the carrier, and what stayed with the enrolled authenticator?</p></div>
+<div class="trace-panel" id="trace-3" data-branches="2,1" hidden>
+<div class="trace-flow">
+<button class="trace-stage" type="button" data-go="2" style="--stage:#f6cee4"><em>Step 1</em> The service checks password guesses</button>
+<span class="arrow" aria-hidden="true">→</span>
+<button class="trace-stage" type="button" data-go="1" style="--stage:#ffdfad"><em>Step 2</em> A retry delay raises the cost of failures</button>
+<span class="arrow" aria-hidden="true">→</span>
+<button class="trace-stage" type="button" data-go="2" style="--stage:#f6cee4"><em>Step 3</em> The set of possible PINs stays the same</button>
+</div>
+<p class="trace-cue">Which part of a time estimate changes when a retry delay is added?</p></div>
+<div class="trace-panel" id="trace-4" data-branches="7,0" hidden>
+<div class="trace-flow">
+<button class="trace-stage" type="button" data-go="7" style="--stage:#e8d2f6"><em>Step 1</em> The identity provider checks sign-in</button>
+<span class="arrow" aria-hidden="true">→</span>
+<button class="trace-stage" type="button" data-go="0" style="--stage:#dfd0fb"><em>Step 2</em> The app establishes the account</button>
+<span class="arrow" aria-hidden="true">→</span>
+<button class="trace-stage" type="button" data-go="0" style="--stage:#dfd0fb"><em>Step 3</em> The app checks permission to edit</button>
+</div>
+<p class="trace-cue">Who verifies the identity, and who decides what the identity can do?</p></div>
+</section>
+<footer><a href="https://cs50.harvard.edu/cybersecurity/weeks/0/">CS50 Lecture 0 materials</a>
+<a href="https://cdn.cs50.net/cybersecurity/2023/x/lectures/0/lang/en/lecture0.txt">Lecture transcript</a></footer>
+</main>
+<script>
+const nodes = [...document.querySelectorAll('.branch')];
+const panels = [...document.querySelectorAll('.branch-panel')];
+const spokes = [...document.querySelectorAll('.spoke')];
+const grid = document.querySelector('.node-grid');
+const hub = document.querySelector('.hub');
+const status = document.querySelector('#map-status');
+const panelHeading = document.querySelector('#current-branch');
+const panelNote = document.querySelector('#branch-reference');
+const definitionToggle = document.querySelector('#definition-toggle');
+const traceOptions = [...document.querySelectorAll('[data-trace]')];
+const tracePanels = [...document.querySelectorAll('.trace-panel')];
+let activeBranch = 0;
+let activeTrace = null;
+
+function drawSpokes() {
+  const frame = grid.getBoundingClientRect();
+  if (!frame.width) return;
+  const center = hub.getBoundingClientRect();
+  const originX = center.left + center.width / 2 - frame.left;
+  const originY = center.top + center.height / 2 - frame.top;
+  spokes.forEach((spoke, index) => {
+    const branch = nodes[index].getBoundingClientRect();
+    const dx = branch.left + branch.width / 2 - frame.left - originX;
+    const dy = branch.top + branch.height / 2 - frame.top - originY;
+    spoke.style.left = originX + 'px';
+    spoke.style.top = originY + 'px';
+    spoke.style.width = Math.hypot(dx, dy) + 'px';
+    spoke.style.transform = 'rotate(' + Math.atan2(dy, dx) + 'rad)';
+  });
+}
+
+function selectBranch(index, scrollToDetails) {
+  activeBranch = index;
+  nodes.forEach((node, id) => node.setAttribute('aria-pressed', String(id === activeBranch)));
+  panels.forEach((panel, id) => { panel.hidden = id !== activeBranch; });
+  spokes.forEach((spoke, id) => spoke.classList.toggle('is-selected', id === activeBranch));
+  panelHeading.textContent = nodes[index].querySelector('strong').textContent;
+  panelNote.textContent = panels[index].dataset.reference;
+  status.textContent = panelHeading.textContent + ' selected.';
+  requestAnimationFrame(drawSpokes);
+  if (scrollToDetails) panelHeading.focus();
+}
+
+function selectTrace(index) {
+  activeTrace = activeTrace === index ? null : index;
+  const linked = activeTrace === null ? [] :
+    tracePanels[activeTrace].dataset.branches.split(',').map(Number);
+  traceOptions.forEach((button, id) => button.setAttribute('aria-pressed', String(id === activeTrace)));
+  tracePanels.forEach((panel, id) => { panel.hidden = id !== activeTrace; });
+  nodes.forEach((node, id) => { node.dataset.traced = String(linked.includes(id)); });
+  spokes.forEach((spoke, id) => spoke.classList.toggle('is-traced', linked.includes(id)));
+}
+
+nodes.forEach((node, index) => node.addEventListener('click', () => {
+  selectBranch(index, window.matchMedia('(max-width: 940px)').matches);
+}));
+traceOptions.forEach((button, index) => button.addEventListener('click', () => selectTrace(index)));
+document.querySelectorAll('[data-go]').forEach(button => {
+  button.addEventListener('click', () => selectBranch(Number(button.dataset.go), true));
+});
+definitionToggle.addEventListener('click', () => {
+  const hide = definitionToggle.getAttribute('aria-pressed') === 'false';
+  definitionToggle.setAttribute('aria-pressed', String(hide));
+  definitionToggle.textContent = hide ? 'Show definitions' : 'Hide definitions';
+  document.querySelectorAll('.branch-panel dd').forEach(definition => { definition.hidden = hide; });
+});
+
+selectBranch(0, false);
+new ResizeObserver(drawSpokes).observe(grid);
+</script>
+</body>
+</html>
