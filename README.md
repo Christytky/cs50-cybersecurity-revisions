@@ -2,8 +2,10 @@
 
 Personal study guides for [CS50’s Introduction to Cybersecurity](https://cs50.harvard.edu/cybersecurity/).
 
-| Lecture | Revision guide | Course materials |
-| --- | --- | --- |
-| 0 · Securing Accounts | [Interactive study guide](lecture-00-securing-accounts/index.html) | [Official lecture](https://cs50.harvard.edu/cybersecurity/weeks/0/) |
+| Lecture | Revision guide | Mind map | Course materials |
+| --- | --- | --- | --- |
+| 0 · Securing Accounts | [Interactive study guide](lecture-00-securing-accounts/index.html) | [Interactive mind map](lecture-00-securing-accounts/mind-map.html) | [Official lecture](https://cs50.harvard.edu/cybersecurity/weeks/0/) |
 
-To use a guide, download its HTML file or clone this repository, then open the file in a browser. Lecture 0 includes interactive scenarios, practice prompts, and a term checklist.
+To study Lecture 0, open the guide for interactive scenarios, practice prompts, and a term checklist. Use the mind map to see how topics connect and quiz yourself.
+
+To use both pages locally, clone this repository or download both HTML files into the same folder. Open `index.html` in a browser and use the links to switch between the guide and the mind map.

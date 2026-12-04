@@ -65,11 +65,16 @@ h1 span {
 }
 header small { display: block; margin-top: .5rem; }
 header p { margin-top: 1rem; max-inline-size: 53ch; }
+.header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+  margin-top: .95rem;
+}
 header a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  margin-top: .95rem;
   padding: .4rem .85rem;
   border: var(--edge);
   border-radius: 6px;
@@ -78,6 +83,8 @@ header a {
   text-decoration: none;
 }
 header a:hover { background: var(--white); }
+.mind-map-link { background: var(--white); }
+.mind-map-link:hover { background: var(--lilac); }
 
 .header-art {
   width: 100%;
@@ -316,11 +323,13 @@ aside details { margin-top: .4rem; }
 }
 @media print {
   header { box-shadow: none; grid-template-columns: 1fr; }
-  nav, .next, .header-art, header a, .jump { display: none; }
+  nav, .next, .header-art, .header-actions, .jump { display: none; }
   article[hidden] { display: block; }
   article, #review { break-inside: avoid; margin-block: 1rem; }
 }
-</style><main><header><div><h1>Securing <span>accounts</span></h1><small>CS50 Cybersecurity · Lecture 0</small><p>Choose a case and change one condition. Trace which check succeeds, which fails, and why.</p><a href="#review">Review all terms ↓</a></div><div class="header-art" aria-hidden="true"><span class="lock"></span></div></header><nav aria-label="Study topics">
+</style><main><header><div><h1>Securing <span>accounts</span></h1><small>CS50 Cybersecurity · Lecture 0</small><p>Choose a case and change one condition. Trace which check succeeds, which fails, and why.</p>
+<div class="header-actions"><a href="#review">Review all terms ↓</a><a class="mind-map-link" href="mind-map.html">Open mind map</a></div>
+</div><div class="header-art" aria-hidden="true"><span class="lock"></span></div></header><nav aria-label="Study topics">
 <button aria-controls="topic-0" aria-pressed="true">Identity and access</button>
 <button aria-controls="topic-1" aria-pressed="false">Password rules and people</button>
 <button aria-controls="topic-2" aria-pressed="false">Password guessing</button>
