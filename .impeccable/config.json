@@ -1,0 +1,44 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "lecture-0-securing-accounts/mind-map.html"
+        ],
+        "createdAt": "2026-12-04T10:49:19.410Z",
+        "reason": "Source review: the scenario panel already has .85rem to 1.25rem of inset on all sides. A diagnostic copy with the same minimum written without clamp() cleared the warning."
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "lecture-0-securing-accounts/mind-map.html"
+        ],
+        "createdAt": "2026-12-04T10:49:19.434Z",
+        "reason": "Design choice: warm cream matches the lecture guide and pairs with dark plum at 15.1:1 contrast. Lavender and lime supply the brighter accents."
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "lecture-1-securing-data/index.html"
+        ],
+        "createdAt": "2026-12-16T13:04:38.670Z",
+        "reason": "Agent review: the study template explicitly specifies plum on cream with lavender and lime accents. The Lecture 1 background matches the Lecture 0 guide and gives 16.0:1 contrast against the primary text."
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "lecture-1-securing-data/mind-map.html"
+        ],
+        "createdAt": "2026-12-16T13:04:38.742Z",
+        "reason": "Agent review: the study template explicitly specifies plum on cream with lavender and lime accents. The Lecture 1 background matches the Lecture 0 guide and gives 15.9:1 contrast against the primary text."
+      }
+    ]
+  }
+}
