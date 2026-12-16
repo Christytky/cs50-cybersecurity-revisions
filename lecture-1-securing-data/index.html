@@ -1,0 +1,888 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Securing data · Visual study guide</title><style>
+:root {
+  color-scheme: light;
+  --ink: #241b34;
+  --soft-ink: #4e356f;
+  --paper: #fffcf6;
+  --white: #fffefa;
+  --violet: #d9c7ff;
+  --lilac: #f0e8ff;
+  --lime: #e4fa89;
+  --pink: #ffcadf;
+  --line: #b8a8cb;
+  --edge: 2px solid var(--ink);
+  --display: "Avenir Next", "Century Gothic", system-ui, sans-serif;
+  --body: "Avenir Next", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+::selection { background: var(--violet); color: var(--ink); }
+html { scroll-padding-top: 20px; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.125rem/1.6 var(--body);
+}
+main {
+  width: min(100% - 2.5rem, 1070px);
+  margin-inline: auto;
+  padding-block: 1.75rem 4rem;
+}
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 {
+  font-family: var(--display);
+  font-weight: 800;
+  line-height: 1.13;
+  text-wrap: balance;
+}
+p { max-inline-size: 70ch; }
+h2 { font-size: clamp(1.65rem, 4vw, 2.05rem); letter-spacing: -.038em; }
+h3 { font-size: 1.19rem; letter-spacing: -.022em; }
+small { color: var(--soft-ink); font-weight: 650; }
+button { font: inherit; color: inherit; cursor: pointer; }
+a { color: inherit; text-underline-offset: .18em; }
+:focus-visible {
+  outline: 3px solid #6b279e;
+  outline-offset: 4px;
+}
+
+header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 190px;
+  align-items: center;
+  gap: 1.5rem;
+  border: var(--edge);
+  border-radius: 19px;
+  background: var(--violet);
+  padding: clamp(1.25rem, 4vw, 2.65rem);
+  margin-bottom: 1.5rem;
+  box-shadow: 5px 5px 0 var(--ink);
+}
+h1 { font-size: clamp(2.1rem, 5vw, 3rem); letter-spacing: -.04em; }
+h1 span {
+  background: linear-gradient(transparent 69%, var(--lime) 69%, var(--lime) 94%, transparent 94%);
+}
+header small { display: block; margin-top: .5rem; }
+header p { margin-top: 1rem; max-inline-size: 53ch; }
+.header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+  margin-top: .95rem;
+}
+header a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .4rem .85rem;
+  border: var(--edge);
+  border-radius: 6px;
+  background: var(--lime);
+  font-weight: 750;
+  text-decoration: none;
+}
+header a:hover { background: var(--white); }
+.mind-map-link { background: var(--white); }
+.mind-map-link:hover { background: var(--lilac); }
+
+.header-art {
+  width: 100%;
+  height: 160px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  isolation: isolate;
+  background: radial-gradient(var(--soft-ink) 1px, transparent 1px) 0 0 / 9px 9px;
+}
+.header-art::before,
+.header-art::after {
+  content: "";
+  position: absolute;
+  width: 115px;
+  height: 100px;
+  border: var(--edge);
+  border-radius: 12px;
+}
+.header-art::before { background: var(--lilac); transform: rotate(14deg) translate(10px, 7px); }
+.header-art::after { background: var(--lime); transform: rotate(-9deg); }
+.lock {
+  width: 48px;
+  height: 36px;
+  margin-top: 14px;
+  border: var(--edge);
+  border-radius: 7px;
+  background: var(--ink);
+  position: relative;
+  z-index: 1;
+  transform: rotate(-9deg);
+}
+.lock::before {
+  content: "";
+  position: absolute;
+  border: 4px solid var(--ink);
+  border-radius: 13px 13px 0 0;
+  width: 22px;
+  height: 22px;
+  left: 9px;
+  bottom: calc(100% - 2px);
+}
+.lock::after {
+  content: "";
+  position: absolute;
+  width: 6px;
+  height: 11px;
+  left: 19px;
+  top: 10px;
+  border-radius: 5px;
+  background: var(--lime);
+}
+
+nav {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .55rem;
+  margin-bottom: 1.5rem;
+}
+nav button, .next, .jump, .switch button {
+  min-height: 44px;
+  border: var(--edge);
+  border-radius: 7px;
+  background: var(--white);
+  padding: .45rem .8rem;
+  font-size: .92rem;
+  font-weight: 750;
+  line-height: 1.4;
+}
+nav button:hover, .jump:hover, .switch button:hover { background: var(--lilac); }
+nav button[aria-pressed="true"], .jump[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--white);
+}
+.next { background: var(--lime); margin-top: 1.15rem; }
+.next:hover { box-shadow: 3px 3px 0 var(--ink); }
+
+article, #review {
+  background: var(--white);
+  border: var(--edge);
+  border-radius: 16px;
+  padding: 2rem;
+}
+article > small { display: block; margin-bottom: .4rem; font-size: .83rem; }
+article > p, #review > h2 + p { margin-top: .6rem; }
+.scene {
+  border: 1px solid var(--ink);
+  border-radius: 12px;
+  background: var(--lilac);
+  padding: 1.35rem;
+  margin-block: 1.3rem;
+}
+.scene h3 { font-size: clamp(1.25rem, 3vw, 1.6rem); }
+.scene h3 + p { margin-top: .3rem; }
+.switch { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .9rem; }
+.switch button[aria-pressed="true"] { background: var(--violet); box-shadow: 2px 2px 0 var(--ink); }
+
+.flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 30px minmax(0, 1fr) 30px minmax(0, 1fr);
+  align-items: center;
+  margin: 1.15rem 0 .85rem;
+}
+.node {
+  display: grid;
+  min-height: 60px;
+  place-items: center;
+  border: var(--edge);
+  border-radius: 7px;
+  background: var(--white);
+  padding: .65rem;
+  text-align: center;
+  font-weight: 800;
+  line-height: 1.4;
+}
+.node:first-child { border-radius: 22px; }
+.node:last-child { background: var(--lime); box-shadow: 3px 3px 0 var(--ink); }
+.arrow {
+  display: block;
+  width: 18px;
+  height: 2px;
+  justify-self: center;
+  position: relative;
+  background: var(--ink);
+  font-size: 0;
+}
+.arrow::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: -3px;
+  width: 6px;
+  height: 6px;
+  border-top: 2px solid var(--ink);
+  border-right: 2px solid var(--ink);
+  transform: rotate(45deg);
+}
+.caption { margin-top: .6rem; }
+.keyword {
+  font-weight: 800;
+  background: linear-gradient(transparent 39%, var(--lime) 39%, var(--lime) 97%, transparent 97%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+article > details, #review > details {
+  border-top: 1px solid var(--line);
+  padding: .45rem 0;
+}
+summary { cursor: pointer; font-weight: 800; padding: .4rem .1rem; }
+summary::marker { color: #653698; }
+details p { margin-block: .4rem; }
+article ol {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: .6rem 0;
+  padding: 0;
+}
+article li {
+  border-top: 2px solid var(--ink);
+  padding: .65rem 0 0;
+}
+article li h3 { margin: 0 0 .35rem; }
+article li h3 > span {
+  background: var(--lilac);
+  padding-inline: .2em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+aside {
+  margin-block: .75rem 1.15rem;
+  padding: .95rem 1rem;
+  border: 1px dashed var(--ink);
+  border-radius: 9px;
+  background: #fff1f7;
+}
+aside h3 { margin-bottom: .4rem; }
+aside details { margin-top: .4rem; }
+#review {
+  margin-top: 1.75rem;
+}
+.review-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+  align-items: center;
+  justify-content: space-between;
+  margin: 1rem 0 .55rem;
+}
+#total {
+  background: var(--lime);
+  padding: .25rem .55rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+}
+#review > details > summary { min-height: 44px; font-size: 1.05rem; }
+#review label {
+  display: block;
+  min-height: 44px;
+  padding: .45rem .25rem .45rem 1.9rem;
+  position: relative;
+  border-bottom: 1px solid #e8deef;
+  cursor: pointer;
+}
+#review label:hover { background: #f8f3ff; }
+#review label:has(input:checked) { background: #f3facf; }
+#review label strong { box-shadow: inset 0 -.36em var(--violet); }
+#review label span { padding-inline-start: .4rem; }
+#review input {
+  position: absolute;
+  top: .69rem;
+  left: .28rem;
+  margin: 0;
+  width: 17px;
+  height: 17px;
+  accent-color: var(--ink);
+}
+#review .jump[data-topic] { margin-top: .65rem; }
+
+.zh { margin-top: .7rem; color: var(--soft-ink); line-height: 1.8; }
+.predict { margin-top: .85rem; }
+.result, .reflection label { display: block; margin-top: .6rem; }
+.reflection textarea {
+  display: block;
+  width: 100%;
+  resize: vertical;
+  font: inherit;
+  color: inherit;
+  background: var(--white);
+  border: 1px solid var(--soft-ink);
+  border-radius: 6px;
+  margin: .5rem 0;
+  padding: .75rem;
+}
+.related { display: block; width: fit-content; margin-top: .75rem; }
+article li, .node { overflow-wrap: anywhere; }
+[hidden] { display: none !important; }
+article small a, .connection a { text-underline-offset: .2em; }
+.connection { font-size: 1rem; margin-block: .7rem; }
+.math table { border-collapse: collapse; width: 100%; table-layout: fixed; font-variant-numeric: tabular-nums; }
+.math th, .math td { padding: .6rem; text-align: left; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.math thead { background: var(--lilac); }
+.sources { display: flex; flex-wrap: wrap; gap: .5rem 1.3rem; padding-block: 1rem; font-size: 1rem; }
+#total { padding: .5rem .7rem; }
+@media (max-width: 740px) {
+  body { font-size: 1.0625rem; }
+  article ol { grid-template-columns: 1fr; }
+  nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  header { grid-template-columns: minmax(0, 1fr) 120px; }
+  .header-art { height: 124px; transform: scale(.84); }
+}
+@media (max-width: 520px) {
+  main { width: calc(100% - 1.5rem); padding-top: .8rem; }
+  header { grid-template-columns: minmax(0, 1fr); }
+  .header-art { display: none; }
+  article, #review, .scene { padding: 1rem; }
+  .math th, .math td { padding: .35rem; font-size: .92rem; }
+  .flow { grid-template-columns: minmax(0, 1fr); gap: .45rem; }
+  .node { min-height: 48px; }
+  .arrow { transform: rotate(90deg); margin: .4rem 0; }
+}
+@media print {
+  header { box-shadow: none; grid-template-columns: 1fr; }
+  .reflection, .related, nav, .next, .header-art, .header-actions, .jump { display: none; }
+  article[hidden] { display: block !important; }
+  article, #review { break-inside: avoid; margin-block: 1rem; }
+}
+</style>
+</head>
+<body>
+<main>
+<header><div><h1>Securing <span>data</span></h1><small>CS50 Cybersecurity · Lecture 1</small><p>Follow a password, a message and a file. What needs to stay private, what must be verifiable and what must be recoverable?</p>
+<div class="header-actions"><a href="#review">Review all terms ↓</a><a class="mind-map-link" href="mind-map.html">Open mind map</a></div>
+</div><div class="header-art" aria-hidden="true"><span class="lock"></span></div></header>
+<nav aria-label="Study topics">
+<button aria-controls="topic-0" aria-pressed="true">Password hashing</button>
+<button aria-controls="topic-1" aria-pressed="false">Salts and guessing</button>
+<button aria-controls="topic-2" aria-pressed="false">Codes and ciphers</button>
+<button aria-controls="topic-3" aria-pressed="false">Public keys and key exchange</button>
+<button aria-controls="topic-4" aria-pressed="false">Signatures and passkeys</button>
+<button aria-controls="topic-5" aria-pressed="false">Messages in transit</button>
+<button aria-controls="topic-6" aria-pressed="false">Storage and deletion</button>
+<button aria-controls="topic-7" aria-pressed="false">Quantum computing</button>
+</nav>
+<article id="topic-0">
+<small><a href="https://www.youtube.com/watch?v=X3DVaMnl5n8&amp;t=264s">Replay at 04:24</a> · <a href="https://cs50.harvard.edu/cybersecurity/notes/1/#hashing">Lecture notes</a></small>
+<h2 tabindex="-1">How can a site check a password without keeping a readable copy?</h2>
+<p>Think back to signing in during Lecture 0. The site needs to recognise the right password each time. A password manager has a different job. It needs to fill the original password into a form. That difference determines what each should store.</p>
+<p>A hash function turns an input into a value called a <strong>digest</strong>. For a password, the site uses a specialised function designed to make each calculation expensive. At registration it adds a random value called a <strong>salt</strong> and saves the salt, the cost settings and the result.</p>
+<p>At login the site repeats the calculation on the submitted password using the stored salt and settings. If the results match, the password check passes. The site never needs to reverse the calculation. A password manager, on the other hand, needs the original characters for autofill.</p>
+<p class="zh" lang="zh-Hant">雜湊（hashing）讓網站核對密碼。密碼管理器則需要取回原文來自動填寫，所以會用可解密的方式儲存密碼。</p>
+<section class="scene">
+<h3>Two buttons on a sign-in page</h3>
+<p class="predict"><strong class="keyword">Predict first</strong> · Which action needs the original password to be recoverable?</p>
+<div class="switch" role="group" aria-label="Two buttons on a sign-in page">
+<button aria-controls="path-0-0" aria-pressed="true">Verify sign-in</button>
+<button aria-controls="path-0-1" aria-pressed="false">Fill a form</button>
+</div>
+<details class="result"><summary>Check your prediction</summary>
+<div aria-live="polite">
+<div class="outcome" id="path-0-0">
+<div class="flow"><span class="node">Submitted password</span><span class="arrow" aria-hidden="true">→</span><span class="node">Repeat stored calculation</span><span class="arrow" aria-hidden="true">→</span><span class="node">Compare results</span></div>
+<p class="caption">The server checks whether the result matches its record. A reset can replace that record if you forget the password.</p>
+</div>
+<div class="outcome" id="path-0-1" hidden>
+<div class="flow"><span class="node">Unlock vault</span><span class="arrow" aria-hidden="true">→</span><span class="node">Decrypt saved entry</span><span class="arrow" aria-hidden="true">→</span><span class="node">Fill original password</span></div>
+<p class="caption">Autofill needs the exact characters. A password manager can decrypt its saved entry after you unlock the vault.</p>
+</div>
+</div></details>
+</section>
+<details open><summary>Lecture concepts</summary><ol>
+<li><h3><span>One way</span></h3>Computing a digest is practical. Working backwards from it to find a matching input should be prohibitively difficult for a strong, unpredictable secret.</li>
+<li><h3><span>Same inputs</span></h3>Repeat the calculation with the same input and settings and you get the same result. That makes comparison possible.</li>
+<li><h3><span>Collisions</span></h3>Different inputs can share a digest because the output space is finite. A secure cryptographic hash makes such a pair very hard to find.</li>
+</ol></details>
+<p class="connection">From Lecture 0 · <a href="../lecture-0-securing-accounts/index.html#topic-0">How a service authenticates an account</a></p>
+<aside><h3>Try it</h3><p>A website stores only salted password verifiers. Could it email you your original password from that record?</p>
+<details><summary>Show a hint</summary><p>Which operation would produce the original characters?</p></details>
+<details><summary>Check your reasoning</summary><p>The record provides a comparison check. A recovery process can let you choose a new password. If a service can simply return the old one, it has another way to access it.</p></details>
+</aside>
+<details class="reflection">
+<summary>In my own words</summary>
+<label for="thought-0">Explain why a website and a password manager store the same secret differently.</label>
+<textarea id="thought-0" rows="4" placeholder="Write in English or 中文…"></textarea>
+<small role="status">Notes stay in this browser on this device. Use fictional examples.</small>
+</details>
+<a class="related" href="mind-map.html#branch-0">See this topic on the map</a>
+<button class="next" data-target="1">Next · Salts and guessing</button>
+</article>
+<article id="topic-1">
+<small><a href="https://www.youtube.com/watch?v=X3DVaMnl5n8&amp;t=1275s">Replay at 21:15</a> · <a href="https://cs50.harvard.edu/cybersecurity/notes/1/#salting">Lecture notes</a></small>
+<h2 tabindex="-1">Why can two identical passwords leave different records?</h2>
+<p>Suppose Mei and Sam independently choose the same password. With the same algorithm and settings, unsalted records would match. A fresh random salt for each password record makes the inputs different, so the resulting hashes will almost certainly differ.</p>
+<p>The salt is stored alongside the hash so the service can repeat the check. If records leak, someone can still test possible passwords outside the service. A unique salt limits how much work can be reused across records. A costly password-hashing function makes each individual check more expensive.</p>
+<p class="zh" lang="zh-Hant">鹽值（salt）可以公開。每筆紀錄使用不同的鹽值，便難以沿用同一批預先計算的結果。增加雜湊成本則會令每次核對花更多資源。</p>
+<section class="scene">
+<h3>Two classmates choose the same password</h3>
+<p class="predict"><strong class="keyword">Predict first</strong> · Keep the password and cost fixed. When would the two stored outputs match?</p>
+<div class="switch" role="group" aria-label="Two classmates choose the same password">
+<button aria-controls="path-1-0" aria-pressed="true">Same salt</button>
+<button aria-controls="path-1-1" aria-pressed="false">Different salts</button>
+</div>
+<details class="result"><summary>Check your prediction</summary>
+<div aria-live="polite">
+<div class="outcome" id="path-1-0">
+<div class="flow"><span class="node">Same password</span><span class="arrow" aria-hidden="true">→</span><span class="node">Same salt and cost</span><span class="arrow" aria-hidden="true">→</span><span class="node">Matching outputs</span></div>
+<p class="caption">The inputs are identical. Anyone seeing these two records could spot the repeated output.</p>
+</div>
+<div class="outcome" id="path-1-1" hidden>
+<div class="flow"><span class="node">Same password</span><span class="arrow" aria-hidden="true">→</span><span class="node">Different salts</span><span class="arrow" aria-hidden="true">→</span><span class="node">Different outputs expected</span></div>
+<p class="caption">Each salt changes the calculation. The two outputs no longer reveal the shared choice by simple comparison.</p>
+</div>
+</div></details>
+</section>
+<details open><summary>Lecture concepts</summary><ol>
+<li><h3><span>Prior knowledge</span></h3>A dictionary attack gives likely choices priority. A common password can still be a poor choice even with a salt.</li>
+<li><h3><span>Search space</span></h3>Brute force systematically explores combinations. A service can limit online attempts, but its rate limit only governs requests it receives.</li>
+<li><h3><span>Precomputed work</span></h3>A rainbow table uses chains of precomputed values to trade storage for more calculation later. A different salt changes the calculation.</li>
+</ol></details>
+<details><summary>Why a fast file hash and a password hash have different jobs</summary><p>Checking a large download should be quick. Verifying a human-chosen password benefits from a deliberate cost because the choices people make can be predictable. A password-hashing scheme balances the cost of a legitimate login against the cost of repeated guesses.</p></details>
+<aside><h3>Try it</h3><p>Why does increasing a website’s login delay have a different effect from increasing its password-hashing cost?</p>
+<details><summary>Show a hint</summary><p>Where is each decision enforced?</p></details>
+<details><summary>Check your reasoning</summary><p>The website controls its response time. The cost setting is part of the calculation itself, so the cost also applies when someone checks an exposed record elsewhere.</p></details>
+</aside>
+<details class="reflection">
+<summary>In my own words</summary>
+<label for="thought-1">Explain one job for a salt and one job for a work factor.</label>
+<textarea id="thought-1" rows="4" placeholder="Write in English or 中文…"></textarea>
+<small role="status">Notes stay in this browser on this device. Use fictional examples.</small>
+</details>
+<a class="related" href="mind-map.html#branch-1">See this topic on the map</a>
+<button class="next" data-target="2">Next · Codes and ciphers</button>
+</article>
+<article id="topic-2">
+<small><a href="https://www.youtube.com/watch?v=X3DVaMnl5n8&amp;t=2662s">Replay at 44:22</a> · <a href="https://cs50.harvard.edu/cybersecurity/notes/1/#ciphers">Lecture notes</a></small>
+<h2 tabindex="-1">What makes a message readable again?</h2>
+<p>A codebook might use “blue umbrella” to mean “the meeting moved”. A cipher instead applies a rule to the message using a key. Encryption turns the readable plaintext into ciphertext. Decryption uses the appropriate key to recover the message.</p>
+<p>Imagine a shared box with a combination lock. Everyone who knows the combination can lock or unlock it. Symmetric encryption works with a shared secret key. Both sides can know the algorithm. They still need a safe way to obtain the secret key and keep it from others.</p>
+<p class="zh" lang="zh-Hant">編碼（encoding）改變資料的表示方式。加密（encryption）靠密鑰保密；解密（decryption）可以還原原文。雜湊則用來核對資料。</p>
+<section class="scene">
+<h3>Store a private journal</h3>
+<p class="predict"><strong class="keyword">Predict first</strong> · You want to read the original entry in a year. Which saved value supports that goal?</p>
+<div class="switch" role="group" aria-label="Store a private journal">
+<button aria-controls="path-2-0" aria-pressed="true">Save a digest</button>
+<button aria-controls="path-2-1" aria-pressed="false">Save encrypted text</button>
+</div>
+<details class="result"><summary>Check your prediction</summary>
+<div aria-live="polite">
+<div class="outcome" id="path-2-0">
+<div class="flow"><span class="node">Journal entry</span><span class="arrow" aria-hidden="true">→</span><span class="node">Hash</span><span class="arrow" aria-hidden="true">→</span><span class="node">Comparison value</span></div>
+<p class="caption">A digest can help compare a later copy against a trusted reference. It cannot reconstruct the entry.</p>
+</div>
+<div class="outcome" id="path-2-1" hidden>
+<div class="flow"><span class="node">Journal entry</span><span class="arrow" aria-hidden="true">→</span><span class="node">Encrypt with a key</span><span class="arrow" aria-hidden="true">→</span><span class="node">Recoverable ciphertext</span></div>
+<p class="caption">Keep the encrypted entry, its required parameters and access to the correct key. Losing every copy of the key can mean losing the journal.</p>
+</div>
+</div></details>
+</section>
+<details open><summary>Lecture concepts</summary><ol>
+<li><h3><span>Codes and encoding</span></h3>A codebook replaces units of meaning. Everyday encodings such as UTF-8 give text a standard representation anyone can interpret.</li>
+<li><h3><span>Secret key</span></h3>A symmetric cipher uses the same secret key for both directions. Anyone with that key and the needed message details may read the ciphertext.</li>
+<li><h3><span>Cryptanalysis</span></h3>Studying patterns and weaknesses tests how well a cipher resists analysis. Simple letter substitutions can leave patterns visible.</li>
+</ol></details>
+<details><summary>Worked example · One rule, two keys</summary><p>Use a toy alphabet shift. Move each letter of CAT forward by one and you get DBU. Move it forward by two and you get ECV. The rule is the algorithm. The distance is the key. Reversing the shift recovers CAT. With only 26 possible shifts, this is a teaching example with very little security.</p></details>
+<aside><h3>Try it</h3><p>A colleague sends an encrypted file and its decryption key in the same email. What does someone who can read the entire email gain?</p>
+<details><summary>Show a hint</summary><p>List everything needed to recover the contents.</p></details>
+<details><summary>Check your reasoning</summary><p>The reader has both the protected file and the means to open it. Keeping the key separate from the exposed channel would address this particular risk.</p></details>
+</aside>
+<details class="reflection">
+<summary>In my own words</summary>
+<label for="thought-2">Give an example where you need to recover data and another where comparison is enough.</label>
+<textarea id="thought-2" rows="4" placeholder="Write in English or 中文…"></textarea>
+<small role="status">Notes stay in this browser on this device. Use fictional examples.</small>
+</details>
+<a class="related" href="mind-map.html#branch-2">See this topic on the map</a>
+<button class="next" data-target="3">Next · Public keys and key exchange</button>
+</article>
+<article id="topic-3">
+<small><a href="https://www.youtube.com/watch?v=X3DVaMnl5n8&amp;t=3970s">Replay at 1:06:10</a> · <a href="https://cs50.harvard.edu/cybersecurity/notes/1/#key-exchange">Lecture notes</a></small>
+<h2 tabindex="-1">How can two strangers establish a shared secret?</h2>
+<p>Imagine a mailbox with a public slot and a private key. Anyone can put a letter in, but the key holder can open the box. In public-key encryption, a sender uses the recipient’s public key. The matching private key lets the recipient decrypt. RSA supports this kind of encryption with an appropriate scheme.</p>
+<p>Diffie–Hellman takes another route. Each side keeps a private value and shares a public value computed from it. Each combines its own private value with the other side’s public value. Both reach the same secret and can derive symmetric keys for the conversation. The parties also need to authenticate the exchange to know who is at the other end.</p>
+<p class="zh" lang="zh-Hant">公鑰加密讓收件人用私鑰解密。密鑰協議則讓雙方各自算出相同的共享秘密。即使算到相同的值，仍要核實對方的身分。</p>
+<section class="scene">
+<h3>Two ways to start a private conversation</h3>
+<p class="predict"><strong class="keyword">Predict first</strong> · In which example does each party calculate a shared secret independently?</p>
+<div class="switch" role="group" aria-label="Two ways to start a private conversation">
+<button aria-controls="path-3-0" aria-pressed="true">RSA encryption</button>
+<button aria-controls="path-3-1" aria-pressed="false">Diffie–Hellman</button>
+</div>
+<details class="result"><summary>Check your prediction</summary>
+<div aria-live="polite">
+<div class="outcome" id="path-3-0">
+<div class="flow"><span class="node">Sender chooses secret</span><span class="arrow" aria-hidden="true">→</span><span class="node">Encrypt for recipient</span><span class="arrow" aria-hidden="true">→</span><span class="node">Recipient decrypts</span></div>
+<p class="caption">Here the sender chooses the value and delivers it under the recipient’s verified public encryption key.</p>
+</div>
+<div class="outcome" id="path-3-1" hidden>
+<div class="flow"><span class="node">Choose private values</span><span class="arrow" aria-hidden="true">→</span><span class="node">Exchange public values</span><span class="arrow" aria-hidden="true">→</span><span class="node">Derive matching secret</span></div>
+<p class="caption">Both sides contribute. Each performs a calculation locally and derives the same result without sending the shared secret.</p>
+</div>
+</div></details>
+</section>
+<details open><summary>Lecture concepts</summary><ol>
+<li><h3><span>Public key</span></h3>Share it freely, but check the binding to its owner. A name printed beside a key is only a claim.</li>
+<li><h3><span>Private key</span></h3>Its holder keeps it secret. The operation it performs depends on the scheme, such as decryption or signing.</li>
+<li><h3><span>Session keys</span></h3>A protocol can use the agreed secret to derive temporary symmetric keys for efficient message protection.</li>
+</ol></details>
+<details class="math"><summary>Worked example · Follow the numbers in Diffie–Hellman</summary>
+<p>These small numbers illustrate the arithmetic. Real protocols use carefully chosen large parameters. Start with a public base of 5 and a prime of 23. “mod 23” means keep the remainder after dividing by 23.</p>
+<table><thead><tr><th>Step</th><th>Mei</th><th>Sam</th></tr></thead>
+<tbody><tr><th>Keep private</th><td>6</td><td>15</td></tr>
+<tr><th>Send publicly</th><td>5⁶ mod 23 = 8</td><td>5¹⁵ mod 23 = 19</td></tr>
+<tr><th>Use the other value</th><td>19⁶ mod 23 = 2</td><td>8¹⁵ mod 23 = 2</td></tr></tbody></table>
+<p>Both sides reach 2 because raising 5 to the powers 6 and 15 in either order gives the same final exponent, 90. A real protocol derives keys from the shared result. Once the base and prime were agreed, which two values crossed the network?</p>
+<details><summary>Check the exchange</summary><p>Mei sent 8 and Sam sent 19. They kept 6 and 15 private and each calculated 2 locally. The shared result never had to travel.</p></details>
+<p><a href="https://www.youtube.com/watch?v=X3DVaMnl5n8&amp;t=4349s">Replay at 1:12:29</a> · Key exchange</p></details>
+<aside><h3>Try it</h3><p>A new contact sends you a public key. What do you still need to establish before relying on it?</p>
+<details><summary>Show a hint</summary><p>A correct mathematical operation can still involve the wrong person.</p></details>
+<details><summary>Check your reasoning</summary><p>You need a trustworthy binding between that key and the intended contact. An authenticated directory or independent verification can provide evidence.</p></details>
+</aside>
+<details class="reflection">
+<summary>In my own words</summary>
+<label for="thought-3">Draw what crosses the network and what stays private in a key agreement.</label>
+<textarea id="thought-3" rows="4" placeholder="Write in English or 中文…"></textarea>
+<small role="status">Notes stay in this browser on this device. Use fictional examples.</small>
+</details>
+<a class="related" href="mind-map.html#branch-3">See this topic on the map</a>
+<button class="next" data-target="4">Next · Signatures and passkeys</button>
+</article>
+<article id="topic-4">
+<small><a href="https://www.youtube.com/watch?v=X3DVaMnl5n8&amp;t=4846s">Replay at 1:20:46</a> · <a href="https://cs50.harvard.edu/cybersecurity/notes/1/#digital-signatures">Lecture notes</a></small>
+<h2 tabindex="-1">What does a valid signature tell you?</h2>
+<p>A lecturer publishes a signed reading list. Everyone may read it. The question is whether this exact version was signed with the lecturer’s key. A digital signature links the signed data to a private key. Verification uses the corresponding public key, the data and the signature.</p>
+<p>The lecture models signing with a digest of the document. Changing even a single character changes the data being verified. A valid signature supports a claim about the signer only when you trust the link between the public key and that person. A reader can verify a signed file even when its contents are public.</p>
+<p class="zh" lang="zh-Hant">數碼簽署用私鑰簽署、公鑰驗證。它讓你核對內容有否被改動。若還要保密，便需要加密。</p>
+<section class="scene">
+<h3>A signed timetable circulates</h3>
+<p class="predict"><strong class="keyword">Predict first</strong> · The original signature travels with the file. What happens if a room number changes?</p>
+<div class="switch" role="group" aria-label="A signed timetable circulates">
+<button aria-controls="path-4-0" aria-pressed="true">Original file</button>
+<button aria-controls="path-4-1" aria-pressed="false">Edited file</button>
+</div>
+<details class="result"><summary>Check your prediction</summary>
+<div aria-live="polite">
+<div class="outcome" id="path-4-0">
+<div class="flow"><span class="node">Signed timetable</span><span class="arrow" aria-hidden="true">→</span><span class="node">Trusted public key</span><span class="arrow" aria-hidden="true">→</span><span class="node">Signature verifies</span></div>
+<p class="caption">Verification supports the origin and integrity of this version. Anyone with the file can still read the timetable.</p>
+</div>
+<div class="outcome" id="path-4-1" hidden>
+<div class="flow"><span class="node">Room number changed</span><span class="arrow" aria-hidden="true">→</span><span class="node">Same signature and key</span><span class="arrow" aria-hidden="true">→</span><span class="node">Verification fails</span></div>
+<p class="caption">The signature no longer matches the data. This result alone cannot identify who made the change or why.</p>
+</div>
+</div></details>
+</section>
+<details open><summary>Lecture concepts</summary><ol>
+<li><h3><span>Integrity</span></h3>Verification checks the exact signed data. A document can be authentic and still contain a factual error.</li>
+<li><h3><span>Freshness</span></h3>A website sends a fresh challenge for a sign-in. An old signed response will fail the check against a different challenge.</li>
+<li><h3><span>Passkeys</span></h3>An authenticator signs data tied to the challenge and site after local approval. The service checks the proof with the registered public key. Your fingerprint stays local.</li>
+</ol></details>
+<p class="connection"><a href="https://www.youtube.com/watch?v=X3DVaMnl5n8&amp;t=5335s">Replay at 1:28:55</a> · Passkeys in the lecture · <a href="../lecture-0-securing-accounts/index.html#topic-7">Compare passkeys with single sign-on</a></p>
+<aside><h3>Try it</h3><p>A site receives a correctly signed response to yesterday’s login challenge. Why should today’s login still fail?</p>
+<details><summary>Show a hint</summary><p>Compare the challenge the site expects with the one covered by the proof.</p></details>
+<details><summary>Check your reasoning</summary><p>A signature can be genuine yet belong to a different request. The service checks that the signed response covers the fresh challenge for this login.</p></details>
+</aside>
+<details class="reflection">
+<summary>In my own words</summary>
+<label for="thought-4">Explain how the same signature idea connects a public document and a private sign-in.</label>
+<textarea id="thought-4" rows="4" placeholder="Write in English or 中文…"></textarea>
+<small role="status">Notes stay in this browser on this device. Use fictional examples.</small>
+</details>
+<a class="related" href="mind-map.html#branch-4">See this topic on the map</a>
+<button class="next" data-target="5">Next · Messages in transit</button>
+</article>
+<article id="topic-5">
+<small><a href="https://www.youtube.com/watch?v=X3DVaMnl5n8&amp;t=5701s">Replay at 1:35:01</a> · <a href="https://cs50.harvard.edu/cybersecurity/notes/1/#encryption-in-transit">Lecture notes</a></small>
+<h2 tabindex="-1">Can a messaging service read an encrypted chat?</h2>
+<p>Trace a message from your phone to a friend’s laptop. A service may protect the first connection from your phone to its server, read the message there and then encrypt a second connection. Both journeys are protected on the network, yet the service handles plaintext.</p>
+<p>With end-to-end encryption, the sending device encrypts the content for the intended receiving devices. The relay forwards ciphertext and lacks the message keys in this model. The endpoints still handle readable text, and the service may see metadata such as timing or delivery addresses.</p>
+<p class="zh" lang="zh-Hant">傳輸加密保護每一段連線。端對端加密則把訊息內容的解密權留給通訊兩端的裝置。要問的是：誰持有解密密鑰？</p>
+<section class="scene">
+<h3>A relay forwards a photo</h3>
+<p class="predict"><strong class="keyword">Predict first</strong> · At the relay, who has the key needed to view the photo?</p>
+<div class="switch" role="group" aria-label="A relay forwards a photo">
+<button aria-controls="path-5-0" aria-pressed="true">Two protected connections</button>
+<button aria-controls="path-5-1" aria-pressed="false">End-to-end content</button>
+</div>
+<details class="result"><summary>Check your prediction</summary>
+<div aria-live="polite">
+<div class="outcome" id="path-5-0">
+<div class="flow"><span class="node">Phone sends securely</span><span class="arrow" aria-hidden="true">→</span><span class="node">Relay reads photo</span><span class="arrow" aria-hidden="true">→</span><span class="node">Laptop receives securely</span></div>
+<p class="caption">The relay terminates one connection and starts another. It sees the content between those two steps.</p>
+</div>
+<div class="outcome" id="path-5-1" hidden>
+<div class="flow"><span class="node">Phone encrypts photo</span><span class="arrow" aria-hidden="true">→</span><span class="node">Relay forwards ciphertext</span><span class="arrow" aria-hidden="true">→</span><span class="node">Laptop decrypts photo</span></div>
+<p class="caption">The recipient’s device holds the means to decrypt the content. The relay can still learn information needed for delivery.</p>
+</div>
+</div></details>
+</section>
+<details open><summary>Lecture concepts</summary><ol>
+<li><h3><span>Transport</span></h3>HTTPS uses Transport Layer Security (TLS) to authenticate the server and protect data against reading or alteration in transit. That protection ends at the server. A downloaded copy can change later.</li>
+<li><h3><span>Content</span></h3>End-to-end encryption puts another layer around the message itself. A service can use both layers together.</li>
+<li><h3><span>Copies</span></h3>A recipient can still copy the message. A backup or preview may have different protections from the original conversation.</li>
+</ol></details>
+<details><summary>Sketch the two layers</summary><p>Draw three circles for the sender, the service and the recipient. Draw two short lines for the protected connections. Then add a single arc from sender to recipient for end-to-end protection. Put a dot wherever the photo can be opened.</p></details>
+<aside><h3>Try it</h3><p>An end-to-end encrypted message appears on a recipient’s unlocked screen. Which part of the journey explains this?</p>
+<details><summary>Show a hint</summary><p>Think about where a human must be able to read it.</p></details>
+<details><summary>Check your reasoning</summary><p>The recipient’s device is an endpoint. It decrypts the message for display. Device access and notification settings matter once readable text is available.</p></details>
+</aside>
+<details class="reflection">
+<summary>In my own words</summary>
+<label for="thought-5">Draw the phone, relay and laptop. Mark every point where plaintext can appear.</label>
+<textarea id="thought-5" rows="4" placeholder="Write in English or 中文…"></textarea>
+<small role="status">Notes stay in this browser on this device. Use fictional examples.</small>
+</details>
+<a class="related" href="mind-map.html#branch-5">See this topic on the map</a>
+<button class="next" data-target="6">Next · Storage and deletion</button>
+</article>
+<article id="topic-6">
+<small><a href="https://www.youtube.com/watch?v=X3DVaMnl5n8&amp;t=6016s">Replay at 1:40:16</a> · <a href="https://cs50.harvard.edu/cybersecurity/notes/1/#deletion">Lecture notes</a></small>
+<h2 tabindex="-1">What happens to a file after you delete it?</h2>
+<p>Picture a library removing a catalogue entry while the book is still on a shelf. Some file systems can mark storage as available for reuse before the underlying data disappears. Whether remnants remain accessible depends on the device, file system and later activity.</p>
+<p>Full-disk encryption protects stored data when the keys are unavailable, such as on a properly shut-down laptop. After you unlock the disk, authorised software can read files. Ransomware can exploit that access to deny you use of your own data. Independent, tested backups help you recover.</p>
+<p class="zh" lang="zh-Hant">刪除檔案、保護資料和還原資料是三件事。全碟加密保護靜態資料；備份則讓你在資料損毀或被勒索軟件鎖起時有機會復原。</p>
+<section class="scene">
+<h3>A laptop goes missing</h3>
+<p class="predict"><strong class="keyword">Predict first</strong> · Which situation leaves the disk’s decryption keys unavailable to someone holding the device?</p>
+<div class="switch" role="group" aria-label="A laptop goes missing">
+<button aria-controls="path-6-0" aria-pressed="true">Powered off</button>
+<button aria-controls="path-6-1" aria-pressed="false">Session open</button>
+</div>
+<details class="result"><summary>Check your prediction</summary>
+<div aria-live="polite">
+<div class="outcome" id="path-6-0">
+<div class="flow"><span class="node">Encrypted disk</span><span class="arrow" aria-hidden="true">→</span><span class="node">No unlock key available</span><span class="arrow" aria-hidden="true">→</span><span class="node">Contents protected</span></div>
+<p class="caption">Assume full-disk encryption was active and the recovery key is separate. The stored bytes alone do not reveal the files.</p>
+</div>
+<div class="outcome" id="path-6-1" hidden>
+<div class="flow"><span class="node">Disk already unlocked</span><span class="arrow" aria-hidden="true">→</span><span class="node">Open account has access</span><span class="arrow" aria-hidden="true">→</span><span class="node">Files may be readable</span></div>
+<p class="caption">The operating system is already decrypting data for the signed-in user. The open session changes the risk.</p>
+</div>
+</div></details>
+</section>
+<details open><summary>Lecture concepts</summary><ol>
+<li><h3><span>Deletion</span></h3>Removing a filename may leave data behind. Copies in cloud storage, snapshots and backups have their own lifecycles.</li>
+<li><h3><span>Sanitisation</span></h3>The method must suit the storage medium. SSD controllers can move data internally, so overwriting one file may miss older copies.</li>
+<li><h3><span>Key recovery</span></h3>A recovery key can restore access if the usual unlock method fails. It also needs protection. Losing every usable key can lock out the owner.</li>
+</ol></details>
+<p class="connection"><a href="https://www.youtube.com/watch?v=X3DVaMnl5n8&amp;t=6394s">Replay at 1:46:34</a> · Disk encryption &nbsp; <a href="https://www.youtube.com/watch?v=X3DVaMnl5n8&amp;t=6662s">Replay at 1:51:02</a> · Ransomware</p>
+<aside><h3>Try it</h3><p>Your only copy of a dissertation is on an encrypted drive that fails. Which protection would have helped you resume work?</p>
+<details><summary>Show a hint</summary><p>Can confidentiality recreate a lost copy?</p></details>
+<details><summary>Check your reasoning</summary><p>A separate, usable backup can restore availability. Test that the backup can be restored and that any required key is available.</p></details>
+</aside>
+<details class="reflection">
+<summary>In my own words</summary>
+<label for="thought-6">Name one control for a lost device, one for lost data and one for retiring a device.</label>
+<textarea id="thought-6" rows="4" placeholder="Write in English or 中文…"></textarea>
+<small role="status">Notes stay in this browser on this device. Use fictional examples.</small>
+</details>
+<a class="related" href="mind-map.html#branch-6">See this topic on the map</a>
+<button class="next" data-target="7">Next · Quantum computing</button>
+</article>
+<article id="topic-7">
+<small><a href="https://www.youtube.com/watch?v=X3DVaMnl5n8&amp;t=6749s">Replay at 1:52:29</a> · <a href="https://cs50.harvard.edu/cybersecurity/notes/1/#quantum-computing">Lecture notes</a></small>
+<h2 tabindex="-1">Why plan for a future computer today?</h2>
+<p>Compare a lunch invitation with a medical record. One loses much of its sensitivity by tomorrow. The other may need decades of confidentiality. Someone who keeps encrypted traffic today could try to read it later if the mathematics protecting its keys becomes tractable.</p>
+<p>A sufficiently powerful, fault-tolerant quantum computer could solve specific mathematical problems used by RSA and traditional Diffie–Hellman. Different algorithms face different risks. Post-quantum cryptography uses new mathematical constructions designed to resist known quantum attacks while running on ordinary computers.</p>
+<p class="zh" lang="zh-Hant">量子電腦對不同演算法的影響各有不同。評估風險時，要考慮資料需要保密多久，以及更換加密技術需要多少時間。</p>
+<section class="scene">
+<h3>Two archives use the same key agreement</h3>
+<p class="predict"><strong class="keyword">Predict first</strong> · Assume someone records the traffic and a future breakthrough makes its keys recoverable. Which loss could still matter in 20 years?</p>
+<div class="switch" role="group" aria-label="Two archives use the same key agreement">
+<button aria-controls="path-7-0" aria-pressed="true">Lunch plans</button>
+<button aria-controls="path-7-1" aria-pressed="false">Medical history</button>
+</div>
+<details class="result"><summary>Check your prediction</summary>
+<div aria-live="polite">
+<div class="outcome" id="path-7-0">
+<div class="flow"><span class="node">Private until noon</span><span class="arrow" aria-hidden="true">→</span><span class="node">Plans expire</span><span class="arrow" aria-hidden="true">→</span><span class="node">Short secrecy window</span></div>
+<p class="caption">If the details lose their sensitivity after lunch, recovering them years later may offer little value.</p>
+</div>
+<div class="outcome" id="path-7-1" hidden>
+<div class="flow"><span class="node">Sensitive for decades</span><span class="arrow" aria-hidden="true">→</span><span class="node">Traffic retained</span><span class="arrow" aria-hidden="true">→</span><span class="node">Long secrecy window</span></div>
+<p class="caption">The contents could remain sensitive long after transmission. A later upgrade cannot retroactively protect a copy someone already captured.</p>
+</div>
+</div></details>
+</section>
+<details open><summary>Lecture concepts</summary><ol>
+<li><h3><span>What changes</span></h3>Shor’s algorithm targets factoring and discrete logarithms, the mathematical problems behind several public-key systems.</li>
+<li><h3><span>What differs</span></h3>Symmetric encryption and hashes have different security assumptions. A result about factoring does not automatically apply to them.</li>
+<li><h3><span>Planning horizon</span></h3>Compare the data’s required secrecy period with the time needed to change systems. The date a capable machine might arrive remains uncertain.</li>
+</ol></details>
+<p class="connection">Further reading · <a href="https://www.nist.gov/cybersecurity-and-privacy/what-post-quantum-cryptography">NIST on post-quantum cryptography</a></p>
+<aside><h3>Try it</h3><p>Why should a team inventory the cryptography it relies on before setting a migration schedule?</p>
+<details><summary>Show a hint</summary><p>Consider how many different services might depend on the same algorithm.</p></details>
+<details><summary>Check your reasoning</summary><p>An inventory identifies affected algorithms, dependencies and data lifetimes. Teams can then prioritise the data that needs long protection and the systems that take longest to change.</p></details>
+</aside>
+<details class="reflection">
+<summary>In my own words</summary>
+<label for="thought-7">Pick a familiar record. How long must it stay confidential, and why?</label>
+<textarea id="thought-7" rows="4" placeholder="Write in English or 中文…"></textarea>
+<small role="status">Notes stay in this browser on this device. Use fictional examples.</small>
+</details>
+<a class="related" href="mind-map.html#branch-7">See this topic on the map</a>
+<p class="connection"><a href="#review">Review the lecture</a></p>
+</article>
+<section id="review">
+<h2>What can you explain?</h2>
+<p>Hide the definitions. For each term, give an example and explain one limitation. Tick it when you can do both from memory.</p>
+<div class="review-tools">
+<span id="total" role="status"></span>
+<button class="jump" id="cover" aria-pressed="false">Hide definitions</button>
+</div>
+<details><summary>Password hashing</summary>
+<label><input type="checkbox" data-term="plaintext"><strong>Plaintext</strong><span>Readable original data, such as the text of a message.</span></label>
+<label><input type="checkbox" data-term="cryptographic-hash"><strong>Cryptographic hash</strong><span>A function designed to produce a digest while resisting reversal and collisions.</span></label>
+<label><input type="checkbox" data-term="digest"><strong>Digest</strong><span>The output of a hash function, with a fixed size for a given fixed-output algorithm.</span></label>
+<label><input type="checkbox" data-term="collision"><strong>Collision</strong><span>Two distinct inputs produce the same digest.</span></label>
+<label><input type="checkbox" data-term="password-hashing"><strong>Password hashing</strong><span>A deliberately costly function used with a salt to verify passwords.</span></label>
+<button class="jump" data-topic="0">Revisit this topic</button></details>
+<details><summary>Salts and guessing</summary>
+<label><input type="checkbox" data-term="salt"><strong>Salt</strong><span>A random per-record input stored with the password hash.</span></label>
+<label><input type="checkbox" data-term="work-factor"><strong>Work factor</strong><span>A setting controlling the resources required for one password check.</span></label>
+<label><input type="checkbox" data-term="dictionary-attack"><strong>Dictionary attack</strong><span>Guessing that prioritises likely choices.</span></label>
+<label><input type="checkbox" data-term="brute-force"><strong>Brute force</strong><span>Systematic exploration of possible values.</span></label>
+<label><input type="checkbox" data-term="rainbow-table"><strong>Rainbow table</strong><span>A compact way to reuse precomputed hash-related work for a particular calculation.</span></label>
+<button class="jump" data-topic="1">Revisit this topic</button></details>
+<details><summary>Codes and ciphers</summary>
+<label><input type="checkbox" data-term="codebook"><strong>Codebook</strong><span>A mapping between meanings and agreed symbols or phrases.</span></label>
+<label><input type="checkbox" data-term="cipher"><strong>Cipher</strong><span>An algorithm for transforming plaintext and ciphertext using keys.</span></label>
+<label><input type="checkbox" data-term="ciphertext"><strong>Ciphertext</strong><span>The encrypted representation of a message.</span></label>
+<label><input type="checkbox" data-term="symmetric-encryption"><strong>Symmetric encryption</strong><span>Encryption and decryption with a shared secret key.</span></label>
+<label><input type="checkbox" data-term="cryptanalysis"><strong>Cryptanalysis</strong><span>Study of weaknesses in cryptographic systems.</span></label>
+<button class="jump" data-topic="2">Revisit this topic</button></details>
+<details><summary>Public keys and key exchange</summary>
+<label><input type="checkbox" data-term="key-pair"><strong>Key pair</strong><span>Mathematically related public and private keys.</span></label>
+<label><input type="checkbox" data-term="rsa"><strong>RSA</strong><span>A public-key system used in distinct encryption and signature schemes.</span></label>
+<label><input type="checkbox" data-term="diffie-hellman"><strong>Diffie–Hellman</strong><span>A method that lets two parties derive a shared secret from private and exchanged public values.</span></label>
+<label><input type="checkbox" data-term="key-authentication"><strong>Key authentication</strong><span>Checking whose key or public value you are using.</span></label>
+<label><input type="checkbox" data-term="session-key"><strong>Session key</strong><span>A temporary key used to protect a communication session.</span></label>
+<button class="jump" data-topic="3">Revisit this topic</button></details>
+<details><summary>Signatures and passkeys</summary>
+<label><input type="checkbox" data-term="digital-signature"><strong>Digital signature</strong><span>A cryptographic proof produced with a private signing key and checked with a public key.</span></label>
+<label><input type="checkbox" data-term="integrity"><strong>Integrity</strong><span>Assurance that the protected content has not been altered.</span></label>
+<label><input type="checkbox" data-term="authenticity"><strong>Authenticity</strong><span>Confidence that data came from the claimed source, given trusted key ownership.</span></label>
+<label><input type="checkbox" data-term="challenge"><strong>Challenge</strong><span>A fresh value supplied for a particular authentication attempt.</span></label>
+<label><input type="checkbox" data-term="passkey"><strong>Passkey</strong><span>A site-bound credential that uses public-key authentication.</span></label>
+<button class="jump" data-topic="4">Revisit this topic</button></details>
+<details><summary>Messages in transit</summary>
+<label><input type="checkbox" data-term="encryption-in-transit"><strong>Encryption in transit</strong><span>Protection for data while it travels between endpoints.</span></label>
+<label><input type="checkbox" data-term="tls"><strong>TLS</strong><span>A protocol that protects a connection between communicating parties.</span></label>
+<label><input type="checkbox" data-term="end-to-end-encryption"><strong>End-to-end encryption</strong><span>Content protection that limits decryption to the intended endpoints.</span></label>
+<label><input type="checkbox" data-term="metadata"><strong>Metadata</strong><span>Information about a communication, such as its timing or participants.</span></label>
+<button class="jump" data-topic="5">Revisit this topic</button></details>
+<details><summary>Storage and deletion</summary>
+<label><input type="checkbox" data-term="data-at-rest"><strong>Data at rest</strong><span>Stored data on a device or another storage system.</span></label>
+<label><input type="checkbox" data-term="full-disk-encryption"><strong>Full-disk encryption</strong><span>Encryption of a storage volume whose contents become accessible after unlocking.</span></label>
+<label><input type="checkbox" data-term="media-sanitisation"><strong>Media sanitisation</strong><span>A process intended to make retrieval of target data infeasible at a specified level of effort.</span></label>
+<label><input type="checkbox" data-term="ransomware"><strong>Ransomware</strong><span>Malware that can deny access to data and demand payment.</span></label>
+<label><input type="checkbox" data-term="availability"><strong>Availability</strong><span>Being able to access data or services when needed.</span></label>
+<button class="jump" data-topic="6">Revisit this topic</button></details>
+<details><summary>Quantum computing</summary>
+<label><input type="checkbox" data-term="qubit"><strong>Qubit</strong><span>A basic unit of quantum information.</span></label>
+<label><input type="checkbox" data-term="shor-s-algorithm"><strong>Shor’s algorithm</strong><span>A quantum algorithm for problems including factoring and discrete logarithms.</span></label>
+<label><input type="checkbox" data-term="post-quantum-cryptography"><strong>Post-quantum cryptography</strong><span>Cryptographic methods designed to resist attacks using classical or quantum computers.</span></label>
+<label><input type="checkbox" data-term="harvest-now-decrypt-later"><strong>Harvest now, decrypt later</strong><span>Recording encrypted data today in the hope of reading it in the future.</span></label>
+<button class="jump" data-topic="7">Revisit this topic</button></details>
+<aside><h3>Explain a new case</h3>
+<p>A museum sends a digital exhibition catalogue to its members. Can you explain what a signature, a protected connection and an encrypted disk each contribute?</p>
+<p><a href="https://github.com/Christytky/cs50-cybersecurity-revisions/blob/main/lecture-1-securing-data/recall-question.md">Open the full recall question</a></p>
+</aside>
+</section>
+<footer class="sources">
+<a href="https://cs50.harvard.edu/cybersecurity/weeks/1/">CS50 Lecture 1</a>
+<a href="https://cs50.harvard.edu/cybersecurity/notes/1/">Official notes</a>
+<a href="https://cdn.cs50.net/cybersecurity/2023/x/lectures/1/lang/en/lecture1.txt">Transcript</a>
+<a href="https://cs50.harvard.edu/cybersecurity/assignments/1/">Assignment 1</a>
+<a href="https://pages.nist.gov/800-63-4/sp800-63b.html">NIST password guidance</a>
+<a href="https://csrc.nist.gov/pubs/sp/800/88/r2/final">NIST media sanitisation</a>
+</footer>
+</main>
+<script>
+
+const tabs = Array.from(document.querySelectorAll("nav button"));
+const topics = Array.from(document.querySelectorAll("article"));
+function selectTopic(index, focusHeading) {
+  topics.forEach((topic, i) => { topic.hidden = i !== index; });
+  tabs.forEach((tab, i) => tab.setAttribute("aria-pressed", String(i === index)));
+  if (focusHeading) {
+    const fragment = '#' + topics[index].id;
+    if (location.hash !== fragment) {
+      try { history.replaceState(null, '', fragment); } catch {}
+    }
+    topics[index].querySelector("h2").focus();
+  }
+}
+tabs.forEach((tab, i) => tab.addEventListener("click", () => selectTopic(i, true)));
+document.querySelectorAll(".next").forEach(button => button.addEventListener("click", () => selectTopic(Number(button.dataset.target), true)));
+
+document.querySelectorAll('.scene').forEach(scene => {
+  const buttons = scene.querySelectorAll('.switch button');
+  const outcomes = scene.querySelectorAll('.outcome');
+  buttons.forEach((button, index) => {
+    button.addEventListener('click', () => {
+      buttons.forEach(option => option.setAttribute('aria-pressed', String(option === button)));
+      outcomes.forEach((outcome, position) => { outcome.hidden = position !== index; });
+    });
+  });
+});
+document.querySelectorAll('.jump[data-topic]').forEach(button => button.onclick = () => selectTopic(Number(button.dataset.topic), true));
+const checks = [...document.querySelectorAll('[data-term]')];
+function tally() {
+  document.getElementById('total').textContent = checks.filter(c => c.checked).length + ' of ' + checks.length + ' terms marked';
+}
+checks.forEach(c => {
+  const key = 'cs50-data-review-v1-' + c.dataset.term;
+  try { c.checked = localStorage.getItem(key) === 'yes'; } catch {}
+  c.onchange = () => { try { localStorage.setItem(key, c.checked ? 'yes' : 'no'); } catch {} tally(); };
+});
+const cover = document.getElementById('cover');
+cover.onclick = () => {
+  const hide = cover.getAttribute('aria-pressed') === 'false';
+  cover.setAttribute('aria-pressed', String(hide));
+  cover.textContent = hide ? 'Show definitions' : 'Hide definitions';
+  document.querySelectorAll('#review label span').forEach(span => span.hidden = hide);
+};
+tally();
+function openLinkedTopic() {
+  const index = topics.findIndex(topic => '#' + topic.id === location.hash);
+  if (index >= 0) selectTopic(index, true);
+}
+selectTopic(0, false);
+openLinkedTopic();
+window.addEventListener('hashchange', openLinkedTopic);
+
+document.querySelectorAll('.reflection textarea').forEach(field => {
+  const key = 'cs50-data-' + field.id;
+  const message = field.nextElementSibling;
+  const unavailable = 'Saving is unavailable. Copy your notes before leaving.';
+  try {
+    field.value = localStorage.getItem(key) || '';
+  } catch {
+    message.textContent = unavailable;
+  }
+  field.addEventListener('input', () => {
+    try {
+      if (field.value) localStorage.setItem(key, field.value);
+      else localStorage.removeItem(key);
+      message.textContent = field.value ? 'Saved in this browser on this device.' : 'Note cleared.';
+    } catch {
+      message.textContent = unavailable;
+    }
+  });
+});
+</script>
+</body>
+</html>
