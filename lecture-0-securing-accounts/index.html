@@ -22,7 +22,7 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font: 500 1rem/1.55 var(--body);
+  font: 400 1.125rem/1.6 var(--body);
 }
 main {
   width: min(100% - 2.5rem, 1070px);
@@ -37,7 +37,7 @@ h1, h2, h3 {
   text-wrap: balance;
 }
 p { max-inline-size: 70ch; }
-h2 { font-size: clamp(2rem, 4.4vw, 3.15rem); letter-spacing: -.038em; }
+h2 { font-size: clamp(1.65rem, 4vw, 2.05rem); letter-spacing: -.038em; }
 h3 { font-size: 1.19rem; letter-spacing: -.022em; }
 small { color: var(--soft-ink); font-weight: 650; }
 button { font: inherit; color: inherit; cursor: pointer; }
@@ -59,7 +59,7 @@ header {
   margin-bottom: 1.5rem;
   box-shadow: 5px 5px 0 var(--ink);
 }
-h1 { font-size: clamp(2.8rem, 7.5vw, 5.8rem); letter-spacing: -.04em; }
+h1 { font-size: clamp(2.1rem, 5vw, 3rem); letter-spacing: -.04em; }
 h1 span {
   background: linear-gradient(transparent 69%, var(--lime) 69%, var(--lime) 94%, transparent 94%);
 }
@@ -104,7 +104,7 @@ header a:hover { background: var(--white); }
   border: var(--edge);
   border-radius: 12px;
 }
-.header-art::before { background: var(--pink); transform: rotate(14deg) translate(10px, 7px); }
+.header-art::before { background: var(--lilac); transform: rotate(14deg) translate(10px, 7px); }
 .header-art::after { background: var(--lime); transform: rotate(-9deg); }
 .lock {
   width: 48px;
@@ -251,7 +251,7 @@ article li {
 }
 article li h3 { margin: 0 0 .35rem; }
 article li h3 > span {
-  background: var(--pink);
+  background: var(--lilac);
   padding-inline: .2em;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
@@ -306,7 +306,26 @@ aside details { margin-top: .4rem; }
 }
 #review .jump[data-topic] { margin-top: .65rem; }
 
+.zh { margin-top: .7rem; color: var(--soft-ink); line-height: 1.8; }
+.predict { margin-top: .85rem; }
+.result, .reflection label { display: block; margin-top: .6rem; }
+.reflection textarea {
+  display: block;
+  width: 100%;
+  resize: vertical;
+  font: inherit;
+  color: inherit;
+  background: var(--white);
+  border: 1px solid var(--soft-ink);
+  border-radius: 6px;
+  margin: .5rem 0;
+  padding: .75rem;
+}
+.related { display: block; width: fit-content; margin-top: .75rem; }
+article li, .node { overflow-wrap: anywhere; }
 @media (max-width: 740px) {
+  body { font-size: 1.0625rem; }
+  article ol { grid-template-columns: 1fr; }
   nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   header { grid-template-columns: minmax(0, 1fr) 120px; }
   .header-art { height: 124px; transform: scale(.84); }
@@ -323,11 +342,11 @@ aside details { margin-top: .4rem; }
 }
 @media print {
   header { box-shadow: none; grid-template-columns: 1fr; }
-  nav, .next, .header-art, .header-actions, .jump { display: none; }
+  .reflection, .related, nav, .next, .header-art, .header-actions, .jump { display: none; }
   article[hidden] { display: block; }
   article, #review { break-inside: avoid; margin-block: 1rem; }
 }
-</style><main><header><div><h1>Securing <span>accounts</span></h1><small>CS50 Cybersecurity · Lecture 0</small><p>Choose a case and change one condition. Trace which check succeeds, which fails, and why.</p>
+</style><main><header><div><h1>Securing <span>accounts</span></h1><small>CS50 Cybersecurity · Lecture 0</small><p>Read a topic, predict the outcome, then explain it in your own words.</p>
 <div class="header-actions"><a href="#review">Review all terms ↓</a><a class="mind-map-link" href="mind-map.html">Open mind map</a></div>
 </div><div class="header-art" aria-hidden="true"><span class="lock"></span></div></header><nav aria-label="Study topics">
 <button aria-controls="topic-0" aria-pressed="true">Identity and access</button>
@@ -339,13 +358,28 @@ aside details { margin-top: .4rem; }
 <button aria-controls="topic-6" aria-pressed="false">Other account risks</button>
 <button aria-controls="topic-7" aria-pressed="false">Ways to sign in</button>
 </nav>
-<article id="topic-0"><small>Slides 4–7</small><h2 tabindex="-1">Identity and access</h2><p>You open a shared project. Signing in and editing the project require two different decisions.</p><section class="scene" data-case="0"><h3>A repository permission check</h3><p>A signed-in teammate requests a file operation.</p><div class="switch"><button data-choice="0" aria-pressed="true">Read project</button><button data-choice="1" aria-pressed="false">Delete project</button></div><div aria-live="polite"><div class="flow"><span class="node">Teammate</span><span class="arrow" aria-hidden="true">→</span><span class="node">Session verified</span><span class="arrow" aria-hidden="true">→</span><span class="node">Read allowed</span></div><p class="caption"><strong class="keyword">Authentication</strong> establishes the account. The repository grants its reader <strong class="keyword">role</strong> access to the file.</p></div></section><details><summary>Lecture concepts</summary><ol>
+<article id="topic-0"><small>Slides 4–7</small><h2 tabindex="-1">Identity and access</h2>
+<p>Your office badge can identify you at reception while opening only certain rooms. A shared coding project works the same way. After sign-in, a session lets the service recognise your account across requests. It checks your permissions again when you ask to read or delete a file.</p>
+<p class="zh" lang="zh-Hant">身分驗證確認你是誰，授權則決定你可以做甚麼。</p>
+<section class="scene" data-case="0"><h3>A repository permission check</h3><p>A signed-in teammate requests a file operation.</p><p class="predict"><strong>Predict first</strong> · The teammate has a reader role. What will happen if they request deletion, and which check matters?</p>
+<div class="switch"><button data-choice="0" aria-pressed="true">Read project</button><button data-choice="1" aria-pressed="false">Delete project</button></div><details class="result"><summary>Check your prediction</summary><div aria-live="polite"><div class="flow"><span class="node">Teammate</span><span class="arrow" aria-hidden="true">→</span><span class="node">Session verified</span><span class="arrow" aria-hidden="true">→</span><span class="node">Read allowed</span></div><p class="caption"><strong class="keyword">Authentication</strong> establishes the account. The repository grants its reader <strong class="keyword">role</strong> access to the file.</p></div></details></section><details open><summary>Lecture concepts</summary><ol>
 <li><h3><span>Username</span></h3>Which account do you claim?</li>
 <li><h3><span>Authentication</span></h3>Can you prove control of it? A password is one kind of proof.</li>
 <li><h3><span>Authorization</span></h3>May that account edit this project? The app checks its <strong class="keyword">permissions</strong>.</li>
 </ol></details><aside><h3>Try it</h3>A teammate signs in successfully and can read a file. Deleting it is denied. Which decision explains the denial?<details><summary>Show a hint</summary><p>Trace the sequence. At the moment of denial, the app already knows which account is acting.</p></details></aside>
+<details class="reflection">
+<summary>In my own words</summary>
+<label for="thought-0">What changed, why did it matter, and what still puzzles you?</label>
+<textarea id="thought-0" rows="4" placeholder="Write in English or 中文…"></textarea>
+<small role="status">Notes stay in this browser on this device. Use fictional examples.</small>
+</details>
+<a class="related" href="mind-map.html#branch-0">See this topic on the map</a>
 <button class="next" data-target="1">Next · Password rules and people</button></article>
-<article id="topic-1"><small>Slides 26–33 · Questions 1 and 3</small><h2 tabindex="-1">Password rules and people</h2><p>A password rule changes what people do. Follow the effect all the way to the password they actually choose.</p><section class="scene" data-case="1"><h3>A password change request</h3><p>Compare the reason a service asks for a reset.</p><div class="switch"><button data-choice="0" aria-pressed="true">Scheduled reset</button><button data-choice="1" aria-pressed="false">Known exposure</button></div><div aria-live="polite"><div class="flow"><span class="node">Calendar</span><span class="arrow" aria-hidden="true">→</span><span class="node">Reset requested</span><span class="arrow" aria-hidden="true">→</span><span class="node">User chooses again</span></div><p class="caption">A recurring deadline can encourage a <strong class="keyword">predictable variation</strong>. The outcome depends on what people actually choose.</p></div></section><details><summary>Lecture concepts</summary><ol>
+<article id="topic-1"><small>Slides 26–33 · Questions 1 and 3</small><h2 tabindex="-1">Password rules and people</h2>
+<p>A rule can change behaviour in unexpected ways. Someone asked to replace a password every month may make a small, predictable edit. Evidence that a password has leaked gives a different reason to replace it. The old secret may already be known to someone else.</p>
+<p class="zh" lang="zh-Hant">定期更改密碼和因密碼外洩而更改，目的有何不同？</p>
+<section class="scene" data-case="1"><h3>A password change request</h3><p>Compare the reason a service asks for a reset.</p><p class="predict"><strong>Predict first</strong> · Which situation gives a concrete reason to retire the old password?</p>
+<div class="switch"><button data-choice="0" aria-pressed="true">Scheduled reset</button><button data-choice="1" aria-pressed="false">Known exposure</button></div><details class="result"><summary>Check your prediction</summary><div aria-live="polite"><div class="flow"><span class="node">Calendar</span><span class="arrow" aria-hidden="true">→</span><span class="node">Reset requested</span><span class="arrow" aria-hidden="true">→</span><span class="node">User chooses again</span></div><p class="caption">A recurring deadline can encourage a <strong class="keyword">predictable variation</strong>. The outcome depends on what people actually choose.</p></div></details></section><details open><summary>Lecture concepts</summary><ol>
 <li><h3><span>Rule</span></h3>Compare a <strong class="keyword">scheduled reset</strong> with a <strong class="keyword">reset after evidence of a leak</strong>. Which event tells you the old secret is exposed?</li>
 <li><h3><span>Human response</span></h3>Imagine a teammate facing another reset during a busy shift. Would they generate a fresh secret or make a small, memorable edit?</li>
 <li><h3><span>Security outcome</span></h3>Predictability can make guessing easier. A <strong class="keyword">blocklist</strong> can reject common or leaked choices. <strong class="keyword">Rate limiting</strong> slows repeated online attempts.</li>
@@ -363,8 +397,19 @@ aside details { margin-top: .4rem; }
 </details>
 <aside><h3>Try it</h3>During your own <strong class="keyword">Password Game</strong> session, pause at a rule that changes your strategy. What did it cost you, and what threat would that rule address?<details><summary>Show a hint</summary><p>Record three short notes after reaching Rule 12: the rule, your <strong class="keyword">workaround</strong>, and whether the <strong class="keyword">workaround</strong> helped security. Leave the password itself out.</p></details></aside>
 <p><small>The slides quote an earlier NIST revision. <a href="https://pages.nist.gov/800-63-4/sp800-63b/authenticators/">Read the current password guidance</a>.</small></p>
+<details class="reflection">
+<summary>In my own words</summary>
+<label for="thought-1">What changed, why did it matter, and what still puzzles you?</label>
+<textarea id="thought-1" rows="4" placeholder="Write in English or 中文…"></textarea>
+<small role="status">Notes stay in this browser on this device. Use fictional examples.</small>
+</details>
+<a class="related" href="mind-map.html#branch-1">See this topic on the map</a>
 <button class="next" data-target="2">Next · Password guessing</button></article>
-<article id="topic-2"><small>Slides 8–25 · Question 2</small><h2 tabindex="-1">Password guessing</h2><p>Three things determine the estimate you make.</p><section class="scene" data-case="2"><h3>Where guesses are checked</h3><p>The same guessing strategy can face different constraints.</p><div class="switch"><button data-choice="0" aria-pressed="true">At login</button><button data-choice="1" aria-pressed="false">Against a leaked hash</button></div><div aria-live="polite"><div class="flow"><span class="node">Candidate</span><span class="arrow" aria-hidden="true">→</span><span class="node">Login service</span><span class="arrow" aria-hidden="true">→</span><span class="node">Rate limit applies</span></div><p class="caption">An <strong class="keyword">online guess</strong> passes through the service, which can delay repeated failures.</p></div></section><details><summary>Lecture concepts</summary><ol>
+<article id="topic-2"><small>Slides 8–25 · Question 2</small><h2 tabindex="-1">Password guessing</h2>
+<p>Separate the number of possible choices from the time needed to check them. A service can slow repeated sign-in attempts. A password hash is a value derived from a password for verification. If stored hashes are exposed, the sign-in service can no longer enforce its waiting period on checks made elsewhere.</p>
+<p class="zh" lang="zh-Hant">可能的組合數量和每次驗證所需的時間，是兩個不同的因素。</p>
+<section class="scene" data-case="2"><h3>Where guesses are checked</h3><p>The same guessing strategy can face different constraints.</p><p class="predict"><strong>Predict first</strong> · Where can the login service enforce a delay?</p>
+<div class="switch"><button data-choice="0" aria-pressed="true">At login</button><button data-choice="1" aria-pressed="false">Against a leaked hash</button></div><details class="result"><summary>Check your prediction</summary><div aria-live="polite"><div class="flow"><span class="node">Candidate</span><span class="arrow" aria-hidden="true">→</span><span class="node">Login service</span><span class="arrow" aria-hidden="true">→</span><span class="node">Rate limit applies</span></div><p class="caption">An <strong class="keyword">online guess</strong> passes through the service, which can delay repeated failures.</p></div></details></section><details open><summary>Lecture concepts</summary><ol>
 <li><h3><span>Choices</span></h3>Count the allowed characters at each position.</li>
 <li><h3><span>Search order</span></h3><strong class="keyword">Brute force</strong> works through combinations. A <strong class="keyword">dictionary attack</strong> gives likely choices priority.</li>
 <li><h3><span>Speed</span></h3>Convert the number of attempts to seconds using the stated guessing rate.</li>
@@ -382,8 +427,19 @@ aside details { margin-top: .4rem; }
 </details>
 <aside><h3>Try it</h3>Suppose a service halves the rate of attempts. What happens to the time needed for the same number of guesses?<details><summary>Show a hint</summary><p>Keep the <strong class="keyword">search space</strong> fixed and follow the units from attempts to seconds.</p></details></aside>
 <details><summary>Optional math refresher</summary><p>A <strong class="keyword">brute-force search</strong> works through possible values. With A choices per position and L positions, there are A<sup>L</sup> possibilities. Divide by <strong class="keyword">guesses per second</strong> for the time to try them all. With a uniformly random secret and no repeated guesses, a successful guess takes about half that time on average.</p><p>For your exercise, identify the allowed letters and digits, then state whether your estimate describes <strong class="keyword">exhaustive search</strong> or the <strong class="keyword">average case</strong>.</p></details>
+<details class="reflection">
+<summary>In my own words</summary>
+<label for="thought-2">What changed, why did it matter, and what still puzzles you?</label>
+<textarea id="thought-2" rows="4" placeholder="Write in English or 中文…"></textarea>
+<small role="status">Notes stay in this browser on this device. Use fictional examples.</small>
+</details>
+<a class="related" href="mind-map.html#branch-2">See this topic on the map</a>
 <button class="next" data-target="3">Next · Breach and password reuse</button></article>
-<article id="topic-3"><small>Slides 42 and 51–52 · Questions 6 and 10</small><h2 tabindex="-1">Breach and password reuse</h2><p>Imagine a developer with accounts at a forum and a work dashboard.</p><section class="scene" data-case="3"><h3>One breach, two accounts</h3><p>The forum exposed a <strong class="keyword">credential pair</strong>. Change the work account’s password policy.</p><div class="switch"><button data-choice="0" aria-pressed="true">Password reused</button><button data-choice="1" aria-pressed="false">Unique work password</button></div><div aria-live="polite"><div class="flow"><span class="node">Forum leak</span><span class="arrow" aria-hidden="true">→</span><span class="node">Same pair at work</span><span class="arrow" aria-hidden="true">→</span><span class="node">Password accepted</span></div><p class="caption"><strong class="keyword">Credential stuffing</strong> uses a previously exposed pair. Here the <strong class="keyword">password check</strong> passes. Any <strong class="keyword">additional factor</strong> is a separate check.</p></div></section><details><summary>Lecture concepts</summary><ol>
+<article id="topic-3"><small>Slides 42 and 51–52 · Questions 6 and 10</small><h2 tabindex="-1">Breach and password reuse</h2>
+<p>Imagine using one key for your home and your office. Losing it puts both places at risk. Separate passwords limit the impact of one site leaking its credentials. A password manager makes that practical, but access to its vault becomes especially important.</p>
+<p class="zh" lang="zh-Hant">重用密碼會令原本獨立的帳戶互相牽連。</p>
+<section class="scene" data-case="3"><h3>One breach, two accounts</h3><p>The forum exposed a <strong class="keyword">credential pair</strong>. Change the work account’s password policy.</p><p class="predict"><strong>Predict first</strong> · If the forum password leaks, what difference does a unique work password make?</p>
+<div class="switch"><button data-choice="0" aria-pressed="true">Password reused</button><button data-choice="1" aria-pressed="false">Unique work password</button></div><details class="result"><summary>Check your prediction</summary><div aria-live="polite"><div class="flow"><span class="node">Forum leak</span><span class="arrow" aria-hidden="true">→</span><span class="node">Same pair at work</span><span class="arrow" aria-hidden="true">→</span><span class="node">Password accepted</span></div><p class="caption"><strong class="keyword">Credential stuffing</strong> uses a previously exposed pair. Here the <strong class="keyword">password check</strong> passes. Any <strong class="keyword">additional factor</strong> is a separate check.</p></div></details></section><details open><summary>Lecture concepts</summary><ol>
 <li><h3><span>Forum breach</span></h3>A username and password from the forum become exposed.</li>
 <li><h3><span>Credential stuffing</span></h3>Someone tries already-exposed account details at another service. <strong class="keyword">Reuse</strong> makes the same pair useful there.</li>
 <li><h3><span>Password manager</span></h3>An <strong class="keyword">encrypted vault</strong> can generate, store and fill a different password for each account. A <strong class="keyword">unique work password</strong> breaks the link between these two accounts.</li>
@@ -400,14 +456,36 @@ aside details { margin-top: .4rem; }
 </section>
 </details>
 <aside><h3>Try it</h3>Sketch the same breach twice, once with <strong class="keyword">reuse</strong> and once with unique passwords. Which event changes at the work dashboard?<details><summary>Show a hint</summary><p>For the workplace question, build your own argument from one employee habit, one manager feature, and one company-wide consequence. Consider how employees would protect and recover access to the vault.</p></details></aside>
+<details class="reflection">
+<summary>In my own words</summary>
+<label for="thought-3">What changed, why did it matter, and what still puzzles you?</label>
+<textarea id="thought-3" rows="4" placeholder="Write in English or 中文…"></textarea>
+<small role="status">Notes stay in this browser on this device. Use fictional examples.</small>
+</details>
+<a class="related" href="mind-map.html#branch-3">See this topic on the map</a>
 <button class="next" data-target="4">Next · Factors and one-time codes</button></article>
-<article id="topic-4"><small>Slides 34–40 · Questions 7 and 8</small><h2 tabindex="-1">Factors and one-time codes</h2><p>A factor describes what evidence a sign-in relies on. Count the distinct kinds of evidence.</p><section class="scene" data-case="4"><h3>Evidence at a door</h3><p>Change the evidence requested at the second check.</p><div class="switch"><button data-choice="0" aria-pressed="true">Two secrets</button><button data-choice="1" aria-pressed="false">Secret and badge</button></div><div aria-live="polite"><div class="flow"><span class="node">Memorized PIN</span><span class="arrow" aria-hidden="true">→</span><span class="node">Memorized phrase</span><span class="arrow" aria-hidden="true">→</span><span class="node">One factor type</span></div><p class="caption">Both checks draw on <strong class="keyword">knowledge</strong>. Two steps can rely on one kind of evidence.</p></div></section><details><summary>Lecture concepts</summary><ol>
+<article id="topic-4"><small>Slides 34–40 · Questions 7 and 8</small><h2 tabindex="-1">Factors and one-time codes</h2>
+<p>Count the kinds of evidence a person supplies. A PIN and a passphrase both test memory. A registered device can demonstrate possession by generating a time-based code. The device and service independently calculate the code from a shared secret and the current time window.</p>
+<p class="zh" lang="zh-Hant">驗證步驟的數目不等於驗證因素的種類。兩個要記住的秘密都屬於同一類。</p>
+<section class="scene" data-case="4"><h3>Evidence at a door</h3><p>Change the evidence requested at the second check.</p><p class="predict"><strong>Predict first</strong> · Which combination would still require an object if someone knew both secrets?</p>
+<div class="switch"><button data-choice="0" aria-pressed="true">Two secrets</button><button data-choice="1" aria-pressed="false">Secret and badge</button></div><details class="result"><summary>Check your prediction</summary><div aria-live="polite"><div class="flow"><span class="node">Memorized PIN</span><span class="arrow" aria-hidden="true">→</span><span class="node">Memorized phrase</span><span class="arrow" aria-hidden="true">→</span><span class="node">One factor type</span></div><p class="caption">Both checks draw on <strong class="keyword">knowledge</strong>. Two steps can rely on one kind of evidence.</p></div></details></section><details open><summary>Lecture concepts</summary><ol>
 <li><h3><span>Knowledge · know</span></h3>A secret the account holder can recall.</li>
 <li><h3><span>Possession · have</span></h3>Control of an enrolled object, such as a security key or a code-generating device.</li>
 <li><h3><span>Inherence · are</span></h3>A measurable physical or behavioral characteristic used to recognize someone.</li>
 </ol></details><aside><h3>Try it</h3>A door checks a <strong class="keyword">memorized secret</strong> twice. Another checks a <strong class="keyword">memorized secret</strong> and a <strong class="keyword">registered badge</strong>. Which door checks two factors?<details><summary>Show a hint</summary><p><strong class="keyword">2FA</strong> requires <strong class="keyword">two distinct factor types</strong>. <strong class="keyword">MFA</strong> requires at least two. For the course prompts, name a type of evidence only. Keep personal secrets and biometric data private.</p></details></aside>
+<details class="reflection">
+<summary>In my own words</summary>
+<label for="thought-4">What changed, why did it matter, and what still puzzles you?</label>
+<textarea id="thought-4" rows="4" placeholder="Write in English or 中文…"></textarea>
+<small role="status">Notes stay in this browser on this device. Use fictional examples.</small>
+</details>
+<a class="related" href="mind-map.html#branch-4">See this topic on the map</a>
 <button class="next" data-target="5">Next · Phishing and interception</button></article>
-<article id="topic-5"><small>Slides 37–48 · Question 9</small><h2 tabindex="-1">Phishing and interception</h2><p>Picture a message about an urgent shared document. The logo looks familiar. What evidence establishes who sent it or where the link goes?</p><section class="scene" data-case="5"><h3>A familiar sign-in screen</h3><p>A lookalike site asks the browser to sign in.</p><div class="switch"><button data-choice="0" aria-pressed="true">Typed one-time code</button><button data-choice="1" aria-pressed="false">Site-bound passkey</button></div><div aria-live="polite"><div class="flow"><span class="node">User types code</span><span class="arrow" aria-hidden="true">→</span><span class="node">Lookalike site</span><span class="arrow" aria-hidden="true">→</span><span class="node">Code exposed</span></div><p class="caption">A short lifetime limits how long the code is useful. A deceptive site can still receive a <strong class="keyword">manually entered code</strong> within that window.</p></div></section><details><summary>Lecture concepts</summary><ol>
+<article id="topic-5"><small>Slides 37–48 · Question 9</small><h2 tabindex="-1">Phishing and interception</h2>
+<p>A familiar logo is easy to copy. A temporary code can still be disclosed while it is valid. With a passkey, the browser checks which site is requesting proof, and the device can sign a fresh challenge for the matching service.</p>
+<p class="zh" lang="zh-Hant">限時驗證碼限制使用時間。通行密鑰則把驗證過程與指定網站綁定。</p>
+<section class="scene" data-case="5"><h3>A familiar sign-in screen</h3><p>A lookalike site asks the browser to sign in.</p><p class="predict"><strong>Predict first</strong> · Which method depends on the person noticing the wrong site?</p>
+<div class="switch"><button data-choice="0" aria-pressed="true">Typed one-time code</button><button data-choice="1" aria-pressed="false">Site-bound passkey</button></div><details class="result"><summary>Check your prediction</summary><div aria-live="polite"><div class="flow"><span class="node">User types code</span><span class="arrow" aria-hidden="true">→</span><span class="node">Lookalike site</span><span class="arrow" aria-hidden="true">→</span><span class="node">Code exposed</span></div><p class="caption">A short lifetime limits how long the code is useful. A deceptive site can still receive a <strong class="keyword">manually entered code</strong> within that window.</p></div></details></section><details open><summary>Lecture concepts</summary><ol>
 <li><h3><span>Persuasion</span></h3><strong class="keyword">Social engineering</strong> uses trust, urgency or familiarity to influence a person. <strong class="keyword">Phishing</strong> uses deceptive communications to draw them into an unsafe action.</li>
 <li><h3><span>Lookalike sign-in</span></h3>A convincing page can ask for both a password and an <strong class="keyword">OTP</strong>, a code intended for one use. An attacker may relay a still-valid code.</li>
 <li><h3><span>Independent check</span></h3>Open the known service directly and look for the request there. A <strong class="keyword">passkey</strong> binds sign-in to the intended service.</li>
@@ -424,18 +502,47 @@ aside details { margin-top: .4rem; }
 </section>
 </details>
 <aside><h3>Try it</h3>A message arrives just when a real deadline is approaching. Which clues feel reassuring, and which clues could you verify <strong class="keyword">independently</strong>?<details><summary>Show a hint</summary><p>Think about what the mail filter can observe and what only the recipient knows. Then identify one check that still works when the message looks polished.</p></details></aside>
+<details class="reflection">
+<summary>In my own words</summary>
+<label for="thought-5">What changed, why did it matter, and what still puzzles you?</label>
+<textarea id="thought-5" rows="4" placeholder="Write in English or 中文…"></textarea>
+<small role="status">Notes stay in this browser on this device. Use fictional examples.</small>
+</details>
+<a class="related" href="mind-map.html#branch-5">See this topic on the map</a>
 <button class="next" data-target="6">Next · Other account risks</button></article>
-<article id="topic-6"><small>Slides 40–48</small><h2 tabindex="-1">Other account risks</h2><p>Locate where each risk acts during sign-in.</p><section class="scene" data-case="6"><h3>A phone number changes hands</h3><p>The carrier has redirected the number to another SIM.</p><div class="switch"><button data-choice="0" aria-pressed="true">SMS code</button><button data-choice="1" aria-pressed="false">Authenticator app</button></div><div aria-live="polite"><div class="flow"><span class="node">Service sends text</span><span class="arrow" aria-hidden="true">→</span><span class="node">Carrier routes it</span><span class="arrow" aria-hidden="true">→</span><span class="node">Replacement SIM</span></div><p class="caption">Control of the phone number determines where a new text goes. <strong class="keyword">SIM swapping</strong> changes that destination.</p></div></section><details><summary>Lecture concepts</summary><ol>
+<article id="topic-6"><small>Slides 40–48</small><h2 tabindex="-1">Other account risks</h2>
+<p>Follow the path of the information. A text message travels through the phone network. An enrolled authenticator app can generate a time-based code on the device itself. A change to where the carrier routes texts affects those paths differently.</p>
+<p class="zh" lang="zh-Hant">電話號碼轉到另一張 SIM 卡，並不會自動轉移驗證器內的密鑰。</p>
+<section class="scene" data-case="6"><h3>A phone number changes hands</h3><p>The carrier has redirected the number to another SIM.</p><p class="predict"><strong>Predict first</strong> · Which path still works on the original device without mobile service?</p>
+<div class="switch"><button data-choice="0" aria-pressed="true">SMS code</button><button data-choice="1" aria-pressed="false">Authenticator app</button></div><details class="result"><summary>Check your prediction</summary><div aria-live="polite"><div class="flow"><span class="node">Service sends text</span><span class="arrow" aria-hidden="true">→</span><span class="node">Carrier routes it</span><span class="arrow" aria-hidden="true">→</span><span class="node">Replacement SIM</span></div><p class="caption">Control of the phone number determines where a new text goes. <strong class="keyword">SIM swapping</strong> changes that destination.</p></div></details></section><details open><summary>Lecture concepts</summary><ol>
 <li><h3><span>Phone number · SIM swapping</span></h3>A carrier transfers the number to a SIM controlled by someone else. Texted sign-in codes can reach that person.</li>
 <li><h3><span>Device · keylogging</span></h3>Software or hardware records <strong class="keyword">keystrokes</strong> as someone types.</li>
 <li><h3><span>Connection · machine-in-the-middle</span></h3>An intermediary secretly <strong class="keyword">intercepts or relays</strong> communication between two parties.</li>
 </ol></details><aside><h3>Try it</h3>If a phone number is transferred to a different SIM, which is directly affected: a <strong class="keyword">texted code</strong> or a code generated locally by an <strong class="keyword">authenticator app</strong>?<details><summary>Show a hint</summary><p>Trace the delivery path of each code. Which path depends on the carrier routing the number?</p></details></aside>
+<details class="reflection">
+<summary>In my own words</summary>
+<label for="thought-6">What changed, why did it matter, and what still puzzles you?</label>
+<textarea id="thought-6" rows="4" placeholder="Write in English or 中文…"></textarea>
+<small role="status">Notes stay in this browser on this device. Use fictional examples.</small>
+</details>
+<a class="related" href="mind-map.html#branch-6">See this topic on the map</a>
 <button class="next" data-target="7">Next · Ways to sign in</button></article>
-<article id="topic-7"><small>Slides 49–53</small><h2 tabindex="-1">Ways to sign in</h2><p>Three familiar sign-in experiences rely on different mechanisms.</p><section class="scene" data-case="7"><h3>Who vouches for the login?</h3><p>Follow the evidence to the application.</p><div class="switch"><button data-choice="0" aria-pressed="true">Single sign-on</button><button data-choice="1" aria-pressed="false">Passkey</button></div><div aria-live="polite"><div class="flow"><span class="node">Browser redirects</span><span class="arrow" aria-hidden="true">→</span><span class="node">Provider authenticates</span><span class="arrow" aria-hidden="true">→</span><span class="node">App verifies statement</span></div><p class="caption">With <strong class="keyword">single sign-on</strong>, you enter any password at the <strong class="keyword">identity provider</strong>. The app receives a <strong class="keyword">signed statement</strong> it can verify and applies its own <strong class="keyword">permissions</strong>.</p></div></section><details><summary>Lecture concepts</summary><ol>
+<article id="topic-7"><small>Slides 49–53</small><h2 tabindex="-1">Ways to sign in</h2>
+<p>A university can sign you into several services through one identity provider. That arrangement is single sign-on. A passkey is one way to prove your identity to the provider. The library can accept the provider’s confirmation and still decide which books you may borrow.</p>
+<p class="zh" lang="zh-Hant">單一登入處理「哪些服務信任這次登入」，通行密鑰處理「如何證明身分」。兩者可以一起使用。</p>
+<section class="scene" data-case="7"><h3>Who vouches for the login?</h3><p>Follow the evidence to the application.</p><p class="predict"><strong>Predict first</strong> · Could a passkey be used during company sign-in? Which decision would the app still make?</p>
+<div class="switch"><button data-choice="0" aria-pressed="true">Single sign-on</button><button data-choice="1" aria-pressed="false">Passkey</button></div><details class="result"><summary>Check your prediction</summary><div aria-live="polite"><div class="flow"><span class="node">Browser redirects</span><span class="arrow" aria-hidden="true">→</span><span class="node">Provider authenticates</span><span class="arrow" aria-hidden="true">→</span><span class="node">App verifies statement</span></div><p class="caption">With <strong class="keyword">single sign-on</strong>, you enter any password at the <strong class="keyword">identity provider</strong>. The app receives a <strong class="keyword">signed statement</strong> it can verify and applies its own <strong class="keyword">permissions</strong>.</p></div></details></section><details open><summary>Lecture concepts</summary><ol>
 <li><h3><span>Password manager</span></h3>The vault supplies the saved credential for the matching site.</li>
 <li><h3><span>Single sign-on · SSO</span></h3>Several apps trust one <strong class="keyword">identity provider</strong> to authenticate you. Each app can still set its own <strong class="keyword">permissions</strong>.</li>
 <li><h3><span>Passkey</span></h3>Your device uses a <strong class="keyword">private key</strong> to sign a <strong class="keyword">fresh challenge</strong> for the matching service. The service verifies the signature using its <strong class="keyword">public key</strong>.</li>
 </ol></details><aside><h3>Try it</h3>An app accepts your company sign-in. Another asks your device to approve a <strong class="keyword">passkey</strong>. What proof does each app rely on?<details><summary>Show a hint</summary><p>Follow who verifies the identity and whether a reusable password needs to be entered at that app.</p></details></aside>
+<details class="reflection">
+<summary>In my own words</summary>
+<label for="thought-7">What changed, why did it matter, and what still puzzles you?</label>
+<textarea id="thought-7" rows="4" placeholder="Write in English or 中文…"></textarea>
+<small role="status">Notes stay in this browser on this device. Use fictional examples.</small>
+</details>
+<a class="related" href="mind-map.html#branch-7">See this topic on the map</a>
 <button class="next" data-target="0">Return to identity and access</button></article>
 <section id="review"><h2>What can you explain?</h2><p>For each term, recall one event and explain why it happened. Tick the terms you can explain.</p><aside><h3>Check your understanding</h3>
 <p>What does this defense protect against, and what does it still depend on?</p>
@@ -487,5 +594,31 @@ cover.onclick = () => {
   document.querySelectorAll('#review label span').forEach(span => span.hidden = hide);
 };
 tally();
+function openLinkedTopic() {
+  const index = topics.findIndex(topic => '#' + topic.id === location.hash);
+  if (index >= 0) selectTopic(index, true);
+}
 selectTopic(0, false);
+openLinkedTopic();
+window.addEventListener('hashchange', openLinkedTopic);
+
+document.querySelectorAll('.reflection textarea').forEach(field => {
+  const key = 'cs50-accounts-' + field.id;
+  const message = field.nextElementSibling;
+  const unavailable = 'Saving is unavailable. Copy your notes before leaving.';
+  try {
+    field.value = localStorage.getItem(key) || '';
+  } catch {
+    message.textContent = unavailable;
+  }
+  field.addEventListener('input', () => {
+    try {
+      if (field.value) localStorage.setItem(key, field.value);
+      else localStorage.removeItem(key);
+      message.textContent = field.value ? 'Saved in this browser on this device.' : 'Note cleared.';
+    } catch {
+      message.textContent = unavailable;
+    }
+  });
+});
 </script></html>

@@ -23,7 +23,7 @@ body { margin: 0; color: var(--ink); background: var(--paper); font: 500 1rem/1.
 main { max-width: 1320px; margin: auto; padding: clamp(12px, 3vw, 34px); }
 h1, h2, h3, p, dl, dd { margin: 0; }
 h1, h2, h3 { line-height: 1.1; letter-spacing: -.04em; font-weight: 800; text-wrap: balance; }
-h1 { font-size: clamp(2.65rem, 7vw, 5.6rem); }
+h1 { font-size: clamp(2.1rem, 5vw, 3rem); }
 h2 { font-size: clamp(1.5rem, 3vw, 2.2rem); }
 h3 { font-size: 1.15rem; }
 a { color: var(--ink); text-underline-offset: .2em; }
@@ -118,8 +118,8 @@ header p { margin-top: .4rem; max-width: 63ch; }
 .branch[data-traced="true"] { outline: 2px dashed #75459f; outline-offset: 3px; }
 .branch:focus-visible { outline: 3px solid #64269f; outline-offset: 5px; }
 .branch:focus-visible[data-traced="true"] { outline-style: solid; }
-.branch strong { font-size: clamp(.93rem, 1.7vw, 1.14rem); line-height: 1.16; }
-.branch small { font-size: .77rem; color: #3e304a; line-height: 1.28; }
+.branch strong { font-size: clamp(.93rem, 1.7vw, 1.14rem); line-height: 1.35; }
+.branch small { font-size: .9rem; color: #3e304a; line-height: 1.45; }
 .hub {
   grid-area: 2 / 2;
   background: var(--ink);
@@ -318,7 +318,7 @@ footer a + a { margin-left: .9rem; }
 </dl>
 </div>
 <p class="recall-prompt"><strong>Recall check</strong> Explain what one defense protects against and what it still depends on.</p>
-<p class="recall-prompt"><a href="#map-heading">Back to the map</a></p>
+<p class="recall-prompt"><a id="topic-link" href="index.html#topic-0">Read this topic in the guide</a> · <a href="#map-heading">Back to the map</a></p>
 </aside></div>
 <section class="traces" aria-labelledby="trace-heading">
 <h2 id="trace-heading">Trace a scenario</h2>
@@ -417,6 +417,7 @@ function selectBranch(index, scrollToDetails) {
   panels.forEach((panel, id) => { panel.hidden = id !== activeBranch; });
   spokes.forEach((spoke, id) => spoke.classList.toggle('is-selected', id === activeBranch));
   panelHeading.textContent = nodes[index].querySelector('strong').textContent;
+  document.getElementById('topic-link').href = 'index.html#topic-' + index;
   panelNote.textContent = panels[index].dataset.reference;
   status.textContent = panelHeading.textContent + ' selected.';
   requestAnimationFrame(drawSpokes);
@@ -447,7 +448,13 @@ definitionToggle.addEventListener('click', () => {
   document.querySelectorAll('.branch-panel dd').forEach(definition => { definition.hidden = hide; });
 });
 
+function openLinkedBranch() {
+  const index = panels.findIndex(panel => '#' + panel.id === location.hash);
+  if (index >= 0) selectBranch(index, true);
+}
 selectBranch(0, false);
+openLinkedBranch();
+window.addEventListener('hashchange', openLinkedBranch);
 new ResizeObserver(drawSpokes).observe(grid);
 </script>
 </body>
